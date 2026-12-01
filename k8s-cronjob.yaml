@@ -62,6 +62,11 @@ spec:
                   key: db-name
             - name: TABLE
               value: "course_units"
+            - name: SUMMARIES_TABLE
+              value: "course_unit_summaries"
+            # Set to "true" once Laravel's course_unit_summaries migration is deployed.
+            - name: EXPORT_SUMMARIES
+              value: "false"
             - name: DATA_DIR
               value: "/data"
             - name: CHROMADB_DIR

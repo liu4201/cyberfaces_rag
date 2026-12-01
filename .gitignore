@@ -3,3 +3,6 @@
 chromaDB/
 *.sqlite3
 *.bin
+
+.venv/
+__pycache__/

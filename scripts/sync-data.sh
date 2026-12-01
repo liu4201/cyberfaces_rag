@@ -4,24 +4,23 @@ set -euo pipefail
 # --- Configuration ---
 DB_NAME="${DB_NAME:-cybertraining}"
 TABLE="${TABLE:-course_units}"
+# Material summaries written by the CyberFaCES (Laravel) app. Read-only here:
+# Laravel owns this table's schema and contents.
+SUMMARIES_TABLE="${SUMMARIES_TABLE:-course_unit_summaries}"
+# Turn on once the Laravel migration has created the table.
+EXPORT_SUMMARIES="${EXPORT_SUMMARIES:-false}"
 DATA_DIR="${DATA_DIR:-/data}"
 CURRENT_DIR="$DATA_DIR/current"
 VERSIONS_DIR="$DATA_DIR/versions"
 MAX_VERSIONS=10
 
-CURRENT_FILE="$CURRENT_DIR/data.jsonl"
-CURRENT_MD5="$CURRENT_DIR/data.jsonl.md5"
 RELOAD_SIGNAL="$CURRENT_DIR/.reload"
 CHROMADB_DIR="${CHROMADB_DIR:-/data/chromaDB}"
-TMP_FILE="$DATA_DIR/data.jsonl.tmp"
 # ---------------------
 
 mkdir -p "$CURRENT_DIR" "$VERSIONS_DIR"
 
 echo "[$(date -u '+%Y-%m-%dT%H:%M:%SZ')] Starting data sync..."
-
-# 1. Fetch data from MySQL
-echo "Fetching data from MySQL ($DB_HOST/$DB_NAME.$TABLE)..."
 
 # Test TCP connectivity first
 echo "Testing TCP connectivity to $DB_HOST:3306..."
@@ -31,87 +30,122 @@ if ! bash -c "echo > /dev/tcp/$DB_HOST/3306" 2>/dev/null; then
 fi
 echo "TCP connection OK."
 
-MYSQLSH_EXIT=0
-MYSQLSH_ERR_FILE="$DATA_DIR/mysqlsh.err"
+# run_query <sql> <output_file>
+# Runs a fixed, read-only SELECT (no user input is interpolated) and writes
+# one JSON object per line to <output_file>.
+run_query() {
+    local sql="$1" out="$2" rc=0
+    local err_file="$DATA_DIR/mysqlsh.err"
 
-MYSQLSH_TERM_COLOR_MODE=nocolor \
-timeout 60 mysqlsh \
-    --no-defaults \
-    --no-wizard \
-    --mysql \
-    --sql \
-    -u "$DB_USER" \
-    "--password=$DB_PASSWORD" \
-    -h "$DB_HOST" \
-    --database "$DB_NAME" \
-    --result-format=ndjson \
-    -e "SELECT * FROM \`$TABLE\`" 2>"$MYSQLSH_ERR_FILE" \
-    | grep '^{' > "$TMP_FILE" || MYSQLSH_EXIT=$?
+    MYSQLSH_TERM_COLOR_MODE=nocolor \
+    timeout 60 mysqlsh \
+        --no-defaults \
+        --no-wizard \
+        --mysql \
+        --sql \
+        -u "$DB_USER" \
+        "--password=$DB_PASSWORD" \
+        -h "$DB_HOST" \
+        --database "$DB_NAME" \
+        --result-format=ndjson \
+        -e "$sql" 2>"$err_file" \
+        | { grep '^{' || true; } > "$out" || rc=$?
 
-echo "mysqlsh exit code: $MYSQLSH_EXIT"
-if [ -s "$MYSQLSH_ERR_FILE" ]; then
-    echo "--- mysqlsh stderr ---"
-    cat "$MYSQLSH_ERR_FILE"
-    echo "----------------------"
-fi
-rm -f "$MYSQLSH_ERR_FILE"
-
-if [ $MYSQLSH_EXIT -ne 0 ]; then
-    rm -f "$TMP_FILE"
-    exit 1
-fi
-
-# 2. Guard: abort if result is empty
-if [ ! -s "$TMP_FILE" ]; then
-    echo "ERROR: MySQL returned empty result. Aborting to prevent data loss."
-    rm -f "$TMP_FILE"
-    exit 1
-fi
-
-# 3. Compute checksum of new data
-NEW_MD5=$(md5sum "$TMP_FILE" | awk '{print $1}')
-echo "New data MD5: $NEW_MD5"
-
-# 4. Compare with existing checksum
-if [ -f "$CURRENT_MD5" ]; then
-    OLD_MD5=$(cat "$CURRENT_MD5")
-    if [ "$NEW_MD5" = "$OLD_MD5" ]; then
-        echo "No changes detected. Exiting."
-        rm -f "$TMP_FILE"
-        exit 0
+    echo "mysqlsh exit code: $rc"
+    if [ -s "$err_file" ]; then
+        echo "--- mysqlsh stderr ---"
+        cat "$err_file"
+        echo "----------------------"
     fi
-    echo "Change detected (old: $OLD_MD5, new: $NEW_MD5)"
+    rm -f "$err_file"
+    return $rc
+}
+
+# install_if_changed <name> <tmp_file>
+# Archives the current version and replaces it if the checksum changed.
+# Sets CHANGED=1 when a file was replaced.
+CHANGED=0
+install_if_changed() {
+    local name="$1" tmp="$2"
+    local current="$CURRENT_DIR/$name" md5_file="$CURRENT_DIR/$name.md5"
+    local new_md5 old_md5
+
+    new_md5=$(md5sum "$tmp" | awk '{print $1}')
+    if [ -f "$md5_file" ] && [ -f "$current" ]; then
+        old_md5=$(cat "$md5_file")
+        if [ "$new_md5" = "$old_md5" ]; then
+            echo "$name: no changes."
+            rm -f "$tmp"
+            return 0
+        fi
+        echo "$name: change detected (old: $old_md5, new: $new_md5)"
+    else
+        echo "$name: no existing checksum. Treating as new data."
+    fi
+
+    if [ -f "$current" ]; then
+        local ts
+        ts=$(date -u '+%Y%m%d-%H%M%S')
+        cp "$current" "$VERSIONS_DIR/$name.$ts"
+        echo "Archived $name as $name.$ts"
+        local count
+        count=$(ls "$VERSIONS_DIR/$name".* 2>/dev/null | wc -l)
+        if [ "$count" -gt "$MAX_VERSIONS" ]; then
+            ls "$VERSIONS_DIR/$name".* | sort | head -n "$((count - MAX_VERSIONS))" | xargs rm -f
+            echo "Pruned old $name versions, keeping $MAX_VERSIONS."
+        fi
+    fi
+
+    mv "$tmp" "$current"
+    echo "$new_md5" > "$md5_file"
+    echo "Replaced $current."
+    CHANGED=1
+}
+
+# 1. Course units (required)
+UNITS_TMP="$DATA_DIR/data.jsonl.tmp"
+echo "Fetching $DB_HOST/$DB_NAME.$TABLE..."
+if ! run_query "SELECT * FROM \`$TABLE\`" "$UNITS_TMP"; then
+    rm -f "$UNITS_TMP"
+    exit 1
+fi
+if [ ! -s "$UNITS_TMP" ]; then
+    echo "ERROR: $TABLE returned no rows. Aborting to prevent data loss."
+    rm -f "$UNITS_TMP"
+    exit 1
+fi
+
+# 2. Material summaries (optional; an empty table is valid)
+SUMMARIES_TMP="$DATA_DIR/summaries.jsonl.tmp"
+if [ "$EXPORT_SUMMARIES" = "true" ]; then
+    echo "Fetching $DB_HOST/$DB_NAME.$SUMMARIES_TABLE..."
+    if ! run_query "SELECT unit_id, summary, generator, updated_at FROM \`$SUMMARIES_TABLE\` ORDER BY unit_id" "$SUMMARIES_TMP"; then
+        echo "ERROR: could not export $SUMMARIES_TABLE. Aborting."
+        rm -f "$UNITS_TMP" "$SUMMARIES_TMP"
+        exit 1
+    fi
 else
-    echo "No existing checksum found. Treating as new data."
+    echo "EXPORT_SUMMARIES is not 'true'; skipping $SUMMARIES_TABLE."
 fi
 
-# 5. Archive current version before replacing
-if [ -f "$CURRENT_FILE" ]; then
-    TIMESTAMP=$(date -u '+%Y%m%d-%H%M%S')
-    cp "$CURRENT_FILE" "$VERSIONS_DIR/data.jsonl.$TIMESTAMP"
-    echo "Archived current file as data.jsonl.$TIMESTAMP"
-
-    # Keep only the latest MAX_VERSIONS versions
-    VERSION_COUNT=$(ls "$VERSIONS_DIR"/data.jsonl.* 2>/dev/null | wc -l)
-    if [ "$VERSION_COUNT" -gt "$MAX_VERSIONS" ]; then
-        EXCESS=$((VERSION_COUNT - MAX_VERSIONS))
-        ls "$VERSIONS_DIR"/data.jsonl.* | sort | head -n "$EXCESS" | xargs rm -f
-        echo "Pruned $EXCESS old version(s), keeping $MAX_VERSIONS."
-    fi
+# 3. Install whatever changed
+install_if_changed "data.jsonl" "$UNITS_TMP"
+if [ -f "$SUMMARIES_TMP" ]; then
+    install_if_changed "summaries.jsonl" "$SUMMARIES_TMP"
 fi
 
-# 6. Replace current file and update checksum
-mv "$TMP_FILE" "$CURRENT_FILE"
-echo "$NEW_MD5" > "$CURRENT_MD5"
-echo "Replaced $CURRENT_FILE with new data."
+if [ "$CHANGED" -eq 0 ]; then
+    echo "No changes detected. Exiting."
+    exit 0
+fi
 
-# 7. Clear chromaDB so it gets rebuilt on next app start
+# 4. Clear chromaDB so it gets rebuilt (units + summaries) on reload
 if [ -d "$CHROMADB_DIR" ]; then
     rm -rf "${CHROMADB_DIR:?}"/*
     echo "Cleared chromaDB directory: $CHROMADB_DIR"
 fi
 
-# 8. Write reload signal for hot-reload watcher
+# 5. Write reload signal for hot-reload watcher
 touch "$RELOAD_SIGNAL"
 echo "Reload signal written to $RELOAD_SIGNAL"
 

@@ -67,6 +67,8 @@ spec:
           value: "/data/current/data.jsonl"
         - name: CHROMADB_PATH
           value: "/data/chromaDB"
+        - name: SUMMARIES_FILE_PATH
+          value: "/data/current/summaries.jsonl"
         volumeMounts:
         - name: chromadb-storage
           mountPath: /app/chromaDB

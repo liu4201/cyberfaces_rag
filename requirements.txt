@@ -15,3 +15,5 @@ pandas
 
 
 
+python-dotenv
+requests

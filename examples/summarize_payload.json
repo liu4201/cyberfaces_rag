@@ -1,0 +1,17 @@
+{
+  "unit_id": 216,
+  "title": "Geospatial & Hydrological Science: DEM Processing",
+  "kind": "module",
+  "materials": [
+    {
+      "type": "notebook",
+      "name": "DEM processing",
+      "text": "# DEM Processing with Python\nIn this notebook we load a Digital Elevation Model (DEM) GeoTIFF with rasterio, fill sinks, compute flow direction and flow accumulation with pysheds, and delineate a watershed from a pour point.\nimport rasterio\nfrom pysheds.grid import Grid\n..."
+    },
+    {
+      "type": "pdf",
+      "name": "Lecture slides",
+      "text": "Slide 1: What is a DEM? Raster representation of terrain elevation. Sources: USGS 3DEP, SRTM.\nSlide 2: Hydrologic conditioning: sink filling, breaching.\nSlide 3: D8 flow direction, flow accumulation, stream network extraction.\nSlide 4: Watershed delineation and catchment attributes."
+    }
+  ]
+}
