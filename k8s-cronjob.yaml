@@ -62,11 +62,13 @@ spec:
                   key: db-name
             - name: TABLE
               value: "course_units"
+            # Laravel-owned summaries table (read-only here), exported with each
+            # unit's title and description to /data/current/summaries.jsonl.
+            # The table exists on dev, so the export is on.
             - name: SUMMARIES_TABLE
               value: "course_unit_summaries"
-            # Set to "true" once Laravel's course_unit_summaries migration is deployed.
             - name: EXPORT_SUMMARIES
-              value: "false"
+              value: "true"
             - name: DATA_DIR
               value: "/data"
             - name: CHROMADB_DIR

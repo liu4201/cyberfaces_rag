@@ -3,26 +3,50 @@ set -euo pipefail
 
 # --- Configuration ---
 DB_NAME="${DB_NAME:-cybertraining}"
-TABLE="${TABLE:-course_units}"
-# Material summaries written by the CyberFaCES (Laravel) app. Read-only here:
-# Laravel owns this table's schema and contents.
+TABLE="${TABLE:-course_units}"             # main corpus  -> data.jsonl
+MAP_TABLE="${MAP_TABLE:-course_unit_map}"  # unit->course  -> course_unit_map.jsonl
+# Material summaries written by the CyberFaCES (Laravel) app via POST /summarize.
+# Laravel owns this table; it is only ever read here.     -> summaries.jsonl
 SUMMARIES_TABLE="${SUMMARIES_TABLE:-course_unit_summaries}"
-# Turn on once the Laravel migration has created the table.
-EXPORT_SUMMARIES="${EXPORT_SUMMARIES:-false}"
+EXPORT_SUMMARIES="${EXPORT_SUMMARIES:-false}"  # "true" once the table exists
 DATA_DIR="${DATA_DIR:-/data}"
 CURRENT_DIR="$DATA_DIR/current"
 VERSIONS_DIR="$DATA_DIR/versions"
 MAX_VERSIONS=10
 
+CURRENT_FILE="$CURRENT_DIR/data.jsonl"
+CURRENT_MD5="$CURRENT_DIR/data.jsonl.md5"
+MAP_FILE="$CURRENT_DIR/course_unit_map.jsonl"
+MAP_MD5="$CURRENT_DIR/course_unit_map.jsonl.md5"
+SUMMARIES_FILE="$CURRENT_DIR/summaries.jsonl"
+SUMMARIES_MD5="$CURRENT_DIR/summaries.jsonl.md5"
 RELOAD_SIGNAL="$CURRENT_DIR/.reload"
 CHROMADB_DIR="${CHROMADB_DIR:-/data/chromaDB}"
+TMP_FILE="$DATA_DIR/data.jsonl.tmp"
+MAP_TMP_FILE="$DATA_DIR/course_unit_map.jsonl.tmp"
+SUMMARIES_TMP_FILE="$DATA_DIR/summaries.jsonl.tmp"
+
+# One row per unit (every course_units row, like data.jsonl: no filter), with
+# the unit's title and description and its material summary. Units without a
+# summary get summary "" and generator/summary_updated_at null. ORDER BY keeps
+# the output stable so the checksum only changes when the data does.
+SUMMARIES_SQL="SELECT u.id AS unit_id, u.title, u.description,
+       COALESCE(s.summary, '') AS summary, s.generator,
+       s.updated_at AS summary_updated_at
+FROM \`$TABLE\` u
+LEFT JOIN \`$SUMMARIES_TABLE\` s ON s.unit_id = u.id
+ORDER BY u.id"
 # ---------------------
 
 mkdir -p "$CURRENT_DIR" "$VERSIONS_DIR"
 
+# Don't leave fetched temp files behind when a later step aborts the run
+# (on success they have already been moved into place or deleted).
+trap 'rm -f "$TMP_FILE" "$MAP_TMP_FILE" "$SUMMARIES_TMP_FILE"' EXIT
+
 echo "[$(date -u '+%Y-%m-%dT%H:%M:%SZ')] Starting data sync..."
 
-# Test TCP connectivity first
+# Test TCP connectivity first (shared by all fetches)
 echo "Testing TCP connectivity to $DB_HOST:3306..."
 if ! bash -c "echo > /dev/tcp/$DB_HOST/3306" 2>/dev/null; then
     echo "ERROR: Cannot reach $DB_HOST:3306. Check DB_HOST env var and network."
@@ -30,12 +54,24 @@ if ! bash -c "echo > /dev/tcp/$DB_HOST/3306" 2>/dev/null; then
 fi
 echo "TCP connection OK."
 
-# run_query <sql> <output_file>
-# Runs a fixed, read-only SELECT (no user input is interpolated) and writes
-# one JSON object per line to <output_file>.
-run_query() {
-    local sql="$1" out="$2" rc=0
+# fetch_table <table_name> <output_tmp_file>
+# Dumps a full table as NDJSON into <output_tmp_file>.
+fetch_table() {
+    fetch_query "$1" "SELECT * FROM \`$1\`" "$2"
+}
+
+# fetch_query <label> <sql> <output_tmp_file>
+# Runs a fixed, read-only SELECT (no user input is interpolated) and writes the
+# rows as NDJSON into <output_tmp_file>. Aborts the whole sync on failure or
+# empty result, so a bad fetch never clobbers good data downstream.
+fetch_query() {
+    local table="$1"
+    local sql="$2"
+    local out_tmp="$3"
     local err_file="$DATA_DIR/mysqlsh.err"
+    local exit_code=0
+
+    echo "Fetching data from MySQL ($DB_HOST/$DB_NAME: $table)..."
 
     MYSQLSH_TERM_COLOR_MODE=nocolor \
     timeout 60 mysqlsh \
@@ -49,104 +85,125 @@ run_query() {
         --database "$DB_NAME" \
         --result-format=ndjson \
         -e "$sql" 2>"$err_file" \
-        | { grep '^{' || true; } > "$out" || rc=$?
+        | grep '^{' > "$out_tmp" || exit_code=$?
 
-    echo "mysqlsh exit code: $rc"
+    echo "mysqlsh exit code (table $table): $exit_code"
     if [ -s "$err_file" ]; then
         echo "--- mysqlsh stderr ---"
         cat "$err_file"
         echo "----------------------"
     fi
     rm -f "$err_file"
-    return $rc
-}
 
-# install_if_changed <name> <tmp_file>
-# Archives the current version and replaces it if the checksum changed.
-# Sets CHANGED=1 when a file was replaced.
-CHANGED=0
-install_if_changed() {
-    local name="$1" tmp="$2"
-    local current="$CURRENT_DIR/$name" md5_file="$CURRENT_DIR/$name.md5"
-    local new_md5 old_md5
-
-    new_md5=$(md5sum "$tmp" | awk '{print $1}')
-    if [ -f "$md5_file" ] && [ -f "$current" ]; then
-        old_md5=$(cat "$md5_file")
-        if [ "$new_md5" = "$old_md5" ]; then
-            echo "$name: no changes."
-            rm -f "$tmp"
-            return 0
-        fi
-        echo "$name: change detected (old: $old_md5, new: $new_md5)"
-    else
-        echo "$name: no existing checksum. Treating as new data."
-    fi
-
-    if [ -f "$current" ]; then
-        local ts
-        ts=$(date -u '+%Y%m%d-%H%M%S')
-        cp "$current" "$VERSIONS_DIR/$name.$ts"
-        echo "Archived $name as $name.$ts"
-        local count
-        count=$(ls "$VERSIONS_DIR/$name".* 2>/dev/null | wc -l)
-        if [ "$count" -gt "$MAX_VERSIONS" ]; then
-            ls "$VERSIONS_DIR/$name".* | sort | head -n "$((count - MAX_VERSIONS))" | xargs rm -f
-            echo "Pruned old $name versions, keeping $MAX_VERSIONS."
-        fi
-    fi
-
-    mv "$tmp" "$current"
-    echo "$new_md5" > "$md5_file"
-    echo "Replaced $current."
-    CHANGED=1
-}
-
-# 1. Course units (required)
-UNITS_TMP="$DATA_DIR/data.jsonl.tmp"
-echo "Fetching $DB_HOST/$DB_NAME.$TABLE..."
-if ! run_query "SELECT * FROM \`$TABLE\`" "$UNITS_TMP"; then
-    rm -f "$UNITS_TMP"
-    exit 1
-fi
-if [ ! -s "$UNITS_TMP" ]; then
-    echo "ERROR: $TABLE returned no rows. Aborting to prevent data loss."
-    rm -f "$UNITS_TMP"
-    exit 1
-fi
-
-# 2. Material summaries (optional; an empty table is valid)
-SUMMARIES_TMP="$DATA_DIR/summaries.jsonl.tmp"
-if [ "$EXPORT_SUMMARIES" = "true" ]; then
-    echo "Fetching $DB_HOST/$DB_NAME.$SUMMARIES_TABLE..."
-    if ! run_query "SELECT unit_id, summary, generator, updated_at FROM \`$SUMMARIES_TABLE\` ORDER BY unit_id" "$SUMMARIES_TMP"; then
-        echo "ERROR: could not export $SUMMARIES_TABLE. Aborting."
-        rm -f "$UNITS_TMP" "$SUMMARIES_TMP"
+    if [ "$exit_code" -ne 0 ]; then
+        rm -f "$out_tmp"
+        echo "ERROR: mysqlsh failed for table $table."
         exit 1
     fi
+
+    # Guard: abort if result is empty
+    if [ ! -s "$out_tmp" ]; then
+        echo "ERROR: MySQL returned empty result for $table. Aborting to prevent data loss."
+        rm -f "$out_tmp"
+        exit 1
+    fi
+}
+
+# apply_if_changed <tmp_file> <current_file> <current_md5> <label>
+# Compares checksums; if changed, archives the old file (pruning to MAX_VERSIONS)
+# and swaps in the new one. Returns 0 when it applied a change, 1 when unchanged.
+# Always call inside an `if` so `set -e` does not treat "unchanged" as a failure.
+apply_if_changed() {
+    local tmp="$1"
+    local current="$2"
+    local md5file="$3"
+    local label="$4"
+    local new_md5 old_md5 ts base count excess
+
+    new_md5=$(md5sum "$tmp" | awk '{print $1}')
+    echo "[$label] New data MD5: $new_md5"
+
+    if [ -f "$md5file" ]; then
+        old_md5=$(cat "$md5file")
+        if [ "$new_md5" = "$old_md5" ]; then
+            echo "[$label] No changes detected."
+            rm -f "$tmp"
+            return 1
+        fi
+        echo "[$label] Change detected (old: $old_md5, new: $new_md5)"
+    else
+        echo "[$label] No existing checksum found. Treating as new data."
+    fi
+
+    # Archive current version before replacing
+    if [ -f "$current" ]; then
+        ts=$(date -u '+%Y%m%d-%H%M%S')
+        base=$(basename "$current")
+        cp "$current" "$VERSIONS_DIR/$base.$ts"
+        echo "[$label] Archived current file as $base.$ts"
+
+        # Keep only the latest MAX_VERSIONS versions of THIS file
+        count=$(ls "$VERSIONS_DIR/$base."* 2>/dev/null | wc -l)
+        if [ "$count" -gt "$MAX_VERSIONS" ]; then
+            excess=$((count - MAX_VERSIONS))
+            ls "$VERSIONS_DIR/$base."* | sort | head -n "$excess" | xargs rm -f
+            echo "[$label] Pruned $excess old version(s), keeping $MAX_VERSIONS."
+        fi
+    fi
+
+    # Replace current file and update checksum
+    mv "$tmp" "$current"
+    echo "$new_md5" > "$md5file"
+    echo "[$label] Replaced $current with new data."
+    return 0
+}
+
+# 1. Fetch from MySQL
+fetch_table "$TABLE" "$TMP_FILE"
+fetch_table "$MAP_TABLE" "$MAP_TMP_FILE"
+
+if [ "$EXPORT_SUMMARIES" = "true" ]; then
+    # Every unit is included, so an empty result is an error like the others.
+    fetch_query "$TABLE + $SUMMARIES_TABLE" "$SUMMARIES_SQL" "$SUMMARIES_TMP_FILE"
+    units_total=$(wc -l < "$SUMMARIES_TMP_FILE")
+    units_no_summary=$(grep -c -E '"summary": ?""' "$SUMMARIES_TMP_FILE" || true)
+    echo "[summaries] Exported $units_total units, $((units_total - units_no_summary)) with a summary ($(wc -l < "$TMP_FILE") rows in $TABLE)."
 else
-    echo "EXPORT_SUMMARIES is not 'true'; skipping $SUMMARIES_TABLE."
+    echo "[summaries] EXPORT_SUMMARIES is not 'true'; skipping $SUMMARIES_TABLE."
 fi
 
-# 3. Install whatever changed
-install_if_changed "data.jsonl" "$UNITS_TMP"
-if [ -f "$SUMMARIES_TMP" ]; then
-    install_if_changed "summaries.jsonl" "$SUMMARIES_TMP"
+# 2. Apply each independently, tracking what actually changed
+DATA_CHANGED=0
+if apply_if_changed "$TMP_FILE" "$CURRENT_FILE" "$CURRENT_MD5" "course_units"; then
+    DATA_CHANGED=1
 fi
 
-if [ "$CHANGED" -eq 0 ]; then
-    echo "No changes detected. Exiting."
-    exit 0
+MAP_CHANGED=0
+if apply_if_changed "$MAP_TMP_FILE" "$MAP_FILE" "$MAP_MD5" "course_unit_map"; then
+    MAP_CHANGED=1
 fi
 
-# 4. Clear chromaDB so it gets rebuilt (units + summaries) on reload
-if [ -d "$CHROMADB_DIR" ]; then
+SUMMARIES_CHANGED=0
+if [ "$EXPORT_SUMMARIES" = "true" ] && \
+   apply_if_changed "$SUMMARIES_TMP_FILE" "$SUMMARIES_FILE" "$SUMMARIES_MD5" "summaries"; then
+    SUMMARIES_CHANGED=1
+fi
+
+# 3. Clear chromaDB ONLY when an embedded corpus (data.jsonl or summaries.jsonl)
+#    changed, so it gets rebuilt on next reload. A mapping-only change is
+#    reloaded without re-embedding (the parent-course lookup does not touch the
+#    vector store).
+if { [ "$DATA_CHANGED" -eq 1 ] || [ "$SUMMARIES_CHANGED" -eq 1 ]; } && [ -d "$CHROMADB_DIR" ]; then
     rm -rf "${CHROMADB_DIR:?}"/*
     echo "Cleared chromaDB directory: $CHROMADB_DIR"
 fi
 
-# 5. Write reload signal for hot-reload watcher
-touch "$RELOAD_SIGNAL"
-echo "Reload signal written to $RELOAD_SIGNAL"
+# 4. Signal the app to hot-reload if ANY dataset changed
+if [ "$DATA_CHANGED" -eq 1 ] || [ "$MAP_CHANGED" -eq 1 ] || [ "$SUMMARIES_CHANGED" -eq 1 ]; then
+    touch "$RELOAD_SIGNAL"
+    echo "Reload signal written to $RELOAD_SIGNAL"
+else
+    echo "No changes in any table. Nothing to reload."
+fi
 
 echo "[$(date -u '+%Y-%m-%dT%H:%M:%SZ')] Data sync complete."
