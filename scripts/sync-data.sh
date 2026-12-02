@@ -26,15 +26,20 @@ TMP_FILE="$DATA_DIR/data.jsonl.tmp"
 MAP_TMP_FILE="$DATA_DIR/course_unit_map.jsonl.tmp"
 SUMMARIES_TMP_FILE="$DATA_DIR/summaries.jsonl.tmp"
 
-# One row per unit (every course_units row, like data.jsonl: no filter), with
-# the unit's title and description and its material summary. Units without a
-# summary get summary "" and generator/summary_updated_at null. ORDER BY keeps
-# the output stable so the checksum only changes when the data does.
+# One row per searchable unit, with the unit's title and description and its
+# material summary. Searchable means a live, published, top-level module that is
+# listed on browse with public or registered access, so deleted, unpublished,
+# hidden and restricted units and lessons inside modules are left out (unlike
+# data.jsonl, this file has no state/visibility columns to filter on later).
+# Units without a summary get summary "" and generator/summary_updated_at null.
+# ORDER BY keeps the output stable so the checksum only changes when the data does.
 SUMMARIES_SQL="SELECT u.id AS unit_id, u.title, u.description,
        COALESCE(s.summary, '') AS summary, s.generator,
        s.updated_at AS summary_updated_at
 FROM \`$TABLE\` u
 LEFT JOIN \`$SUMMARIES_TABLE\` s ON s.unit_id = u.id
+WHERE u.deleted_at IS NULL AND u.parent_id = 0 AND u.state = 1
+  AND u.visibility = 1 AND u.display_on_browse = 1 AND u.access IN (1, 2)
 ORDER BY u.id"
 # ---------------------
 
@@ -163,11 +168,12 @@ fetch_table "$TABLE" "$TMP_FILE"
 fetch_table "$MAP_TABLE" "$MAP_TMP_FILE"
 
 if [ "$EXPORT_SUMMARIES" = "true" ]; then
-    # Every unit is included, so an empty result is an error like the others.
+    # No searchable units at all means something is wrong, so an empty result
+    # aborts the run like the other fetches.
     fetch_query "$TABLE + $SUMMARIES_TABLE" "$SUMMARIES_SQL" "$SUMMARIES_TMP_FILE"
     units_total=$(wc -l < "$SUMMARIES_TMP_FILE")
     units_no_summary=$(grep -c -E '"summary": ?""' "$SUMMARIES_TMP_FILE" || true)
-    echo "[summaries] Exported $units_total units, $((units_total - units_no_summary)) with a summary ($(wc -l < "$TMP_FILE") rows in $TABLE)."
+    echo "[summaries] Exported $units_total searchable units, $((units_total - units_no_summary)) with a summary ($(wc -l < "$TMP_FILE") rows in $TABLE)."
 else
     echo "[summaries] EXPORT_SUMMARIES is not 'true'; skipping $SUMMARIES_TABLE."
 fi
