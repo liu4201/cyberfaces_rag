@@ -363,7 +363,8 @@ def load_module2course_data():
                 
                 # 3. Add to dictionary (ensuring unit_id exists)
                 if unit_id is not None:
-                    unit_course_map[unit_id] = course_id
+                    #unit_course_map[unit_id] = course_id
+                    unit_course_map.setdefault(unit_id, []).append(course_id) # more than one parent
 
 
     return unit_course_map
@@ -658,10 +659,11 @@ def add_unit_parent(courses, scores, request):
 
     for i in range(len(scores)):
         unit_id = courses[i].metadata["id"]
-        parent_id = request.app.state.unit_course_map.get(unit_id)
-        if parent_id not in current_course_ids and parent_id is not None:
-            out_courses.append(request.app.state.docs_map[str(parent_id)])
-            out_scores.append(scores[i])
+        parent_ids = request.app.state.unit_course_map.get(unit_id)
+        for parent_id in parent_ids or []:
+            if parent_id not in current_course_ids and parent_id is not None and str(parent_id) in request.app.state.docs_map:
+                out_courses.append(request.app.state.docs_map[str(parent_id)])
+                out_scores.append(scores[i])
 
     # sort
     sorted_pairs = sorted(zip(out_scores, out_courses), key=lambda x: x[0], reverse=True)
@@ -951,7 +953,11 @@ def load_eval_mapping_unit2course(filepath, request):
 
             parent_course = set()
             for c in data['expected_ids']:
-                parent_course.add(request.app.state.unit_course_map.get(c)) 
+                #parent_course.add(request.app.state.unit_course_map.get(c)) 
+                courses = request.app.state.unit_course_map.get(c)
+                if courses:
+                    parent_course.update(courses)
+                    
             parent_course.discard(None)
     
             query_map[data['query_id']] = {
@@ -1124,7 +1130,10 @@ def my_search_function(q_id, info, method, request):
         above_threshold_ids = set([doc.metadata["id"] for doc in positive_semantic_docs] + [doc.metadata["id"] for doc in positive_keyword_docs])
         parent_course = set()
         for c in above_threshold_ids:
-            parent_course.add(request.app.state.unit_course_map.get(c)) 
+            #parent_course.add(request.app.state.unit_course_map.get(c)) 
+            courses = request.app.state.unit_course_map.get(c)
+            if courses:
+                parent_course.update(courses)
         parent_course.discard(None)
 
         above_threshold_ids = above_threshold_ids | parent_course

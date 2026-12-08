@@ -5,7 +5,7 @@
 {"query_id": "eval_05", "user_query": "publishing research code, obtaining DOIs, and using HydroShare/GitHub", "expected_ids": [5]}
 {"query_id": "eval_06", "user_query": "accessing raw hydrological and climate datasets (USGS streamflow, NCDC precipitation, NED, NLCD)", "expected_ids": [2, 207, 212, 277]}
 {"query_id": "eval_07", "user_query": "global food systems, agricultural sustainability, and handling economic scarcity", "expected_ids": [17, 18, 19, 38, 39, 40, 148, 150, 151, 152, 153, 157, 158, 186, 187]}
-{"query_id": "eval_08", "user_query": "how to use GEMPACK models", "expected_ids": [16, 36]}
+{"query_id": "eval_08", "user_query": "how to use GEMPACK models", "expected_ids": [16, 36, 186]}
 {"query_id": "eval_09", "user_query": "sustainability analysis", "expected_ids": [16, 17, 18, 19, 20, 36, 37, 38, 39, 40, 41, 42, 186, 187, 190]}
 {"query_id": "eval_10", "user_query": "SIMPLE-G", "expected_ids": [20, 41, 186, 187]}
 {"query_id": "eval_12", "user_query": "crop modeling, growth simulation, and yield prediction techniques", "expected_ids": [150]}
