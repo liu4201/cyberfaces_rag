@@ -409,7 +409,7 @@ def load_vectorDB_docs():
                     docs[i].page_content = original_data.get("title") #+ "|" + original_data.get("summary")
                     #docs[i].page_content = original_data.get("title") + "|" + str(original_data.get("description"))
                 else:
-                    docs[i].page_content = original_data.get("title") + "|" + docs[i].page_content
+                    docs[i].page_content = original_data.get("title") + " | " + docs[i].page_content
     
     #print(docs)
     
