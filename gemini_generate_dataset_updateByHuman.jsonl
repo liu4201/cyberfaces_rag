@@ -13,7 +13,7 @@
 {"query_id": "eval_14", "user_query": "remote sensing data protocols and satellite imagery analysis", "expected_ids": [2, 210, 229, 234]}
 {"query_id": "eval_15", "user_query": "watershed delineation", "expected_ids": [174, 263]}
 {"query_id": "eval_16", "user_query": "climate change", "expected_ids": [3, 19, 40, 149, 153, 158, 190]}
-{"query_id": "eval_17", "user_query": "QGIS", "expected_ids": [274, 291]}
+{"query_id": "eval_17", "user_query": "QGIS", "expected_ids": [3, 241, 266, 274, 291]}
 {"query_id": "eval_18", "user_query": "computable general equilibrium (CGE) models for environmental policy", "expected_ids": [20, 41, 186, 187]}
 {"query_id": "eval_19", "user_query": "time series data", "expected_ids": [169]}
 {"query_id": "eval_20", "user_query": "best practices for interdisciplinary water and climate science collaboration", "expected_ids": [1, 2, 3, 4, 5, 188, 189, 192, 274, 291]}

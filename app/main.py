@@ -297,8 +297,8 @@ def get_courses(question, vectordb, num_retrieval=num_retrieval):
     docs = [result[0] for result in results]
     scores = [result[1] for result in results]
 
-    #print(scores)
-    #print(f"semantic matches: {scores}")
+    print(scores)
+    print(f"semantic matches: {scores}")
 
     return docs, scores
     
@@ -400,10 +400,10 @@ def load_vectorDB_docs():
                 #docs[i].metadata["updated_at"] = original_data.get("updated_at")
                 #docs[i].metadata["is_course"] = original_data.get("is_course")
                 if not docs[i].page_content:
-                    docs[i].page_content = original_data.get("title") #+ "|" + original_data.get("summary")
-                    #docs[i].page_content = original_data.get("title") + "|" + str(original_data.get("description"))
+                    docs[i].page_content = original_data.get("title") #+ " | " + original_data.get("summary")
+                    #docs[i].page_content = original_data.get("title") + " | " + str(original_data.get("description"))
                 else:
-                    docs[i].page_content = original_data.get("title") + "|" + docs[i].page_content
+                    docs[i].page_content = original_data.get("title") + " | " + docs[i].page_content
     
     #print(docs)
     
@@ -511,7 +511,7 @@ def get_courses_from_keywords(query, request, num_retrieval=num_retrieval):
     top_docs = [request.app.state.docs[i] for i in top_n_indices]  # from chorma vectorbase instead of bm25_docs
     #top_n = bm25.get_top_n(bm25_query, corpus, n=num_retrieval)
 
-    #print(f"keyword matches: {top_scores}")
+    print(f"keyword matches: {top_scores}")
 
     return top_docs, top_scores
 
