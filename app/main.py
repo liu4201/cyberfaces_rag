@@ -1169,12 +1169,12 @@ def my_search_function(q_id, info, method, request):
 @app.post("/evaluate", response_model=List)
 def evaluate_fixed_pool(method: str, request: Request):
     if method.endswith("unit2course"):
-        mapping = load_eval_mapping_unit2course('./gemini_generate_dataset_updateByHuman.jsonl', request)
+        mapping = load_eval_mapping_unit2course('./final_evaluation_dataset_flat_relevant_only_filtered_nonempty.jsonl', request)
         if test_mode:
             mapping = load_eval_mapping_unit2course('./test.jsonl', request)
 
     else:
-        mapping = load_eval_mapping('./gemini_generate_dataset_updateByHuman.jsonl')
+        mapping = load_eval_mapping('./final_evaluation_dataset_flat_relevant_only_filtered_nonempty.jsonl')
         if test_mode:
             mapping = load_eval_mapping('./test.jsonl')
     results = []
