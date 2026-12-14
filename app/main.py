@@ -46,7 +46,7 @@ _ = load_dotenv(find_dotenv()) # read local .env file
 api_key  = os.environ['ANVILGPT_API']
 
 
-RELOAD_SIGNAL = os.environ.get('DATA_FILE_PATH', './summaries.jsonl').replace('summaries.jsonl', '.reload') or os.environ.get('DATA_FILE2_PATH', './course_unit_map.jsonl')
+RELOAD_SIGNAL = os.environ.get('DATA_FILE_PATH', './data.jsonl').replace('data.jsonl', '.reload') or os.environ.get('DATA_FILE2_PATH', './course_unit_map.jsonl')
 
 def reload_data_if_needed(app):
     """Check for .reload signal and hot-reload data."""
@@ -369,7 +369,7 @@ def load_module2course_data():
                 original_data = json.loads(line.strip())
                 
                 # 2. Extract the IDs
-                unit_id = original_data.get("unit_id")
+                unit_id = original_data.get("id")
                 course_id = original_data.get("course_id")
                 
                 # 3. Add to dictionary (ensuring unit_id exists)
@@ -443,15 +443,15 @@ def resolve_summary_hits(docs, scores, limit):
 def load_vectorDB_docs():
     # 1. Load each line of the jsonl file.
     
-    file_path = os.environ.get('DATA_FILE_PATH', './summaries.jsonl')
+    file_path = os.environ.get('DATA_FILE_PATH', './data.jsonl')
     
     loader = JSONLoader(
         file_path=file_path,
         #content_key="description", 
-        #jq_schema='.description',   #using description
+        jq_schema='.description',   #using description
         #jq_schema='.summary',
         #jq_schema='.title',
-        jq_schema='((.description // "") + "\n\n" + (.summary // ""))',    #using description + summary
+        #jq_schema='((.description // "") + "\n\n" + (.summary // ""))',    #using description + summary
         json_lines=True,
         #metadata_func=metadata_func # Uncomment if using a custom metadata extractor
     )
@@ -465,7 +465,7 @@ def load_vectorDB_docs():
         for i, line in enumerate(f):
             original_data = json.loads(line.strip())
             if i+1 == docs[i].metadata["seq_num"]:
-                docs[i].metadata["id"] = original_data.get("unit_id")
+                docs[i].metadata["id"] = original_data.get("id")
                 docs[i].metadata["title"] = original_data.get("title")
                 #docs[i].metadata["created_at"] = original_data.get("created_at")
                 #docs[i].metadata["updated_at"] = original_data.get("updated_at")
