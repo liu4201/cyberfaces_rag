@@ -1,0 +1,704 @@
+{"query_id": "eval_001", "user_query": "intro to FAIR principles for climate science", "expected_ids": [1, 189, 188, 3, 2, 5, 4, 194]}
+{"query_id": "eval_002", "user_query": "mygeohub FAIR water science tutorial", "expected_ids": [1, 5, 3, 189, 4, 2]}
+{"query_id": "eval_003", "user_query": "what is FAIR science module for climate data", "expected_ids": [1, 189, 188, 3, 4, 2, 5, 289]}
+{"query_id": "eval_004", "user_query": "how to access remote climate data with python jupyter", "expected_ids": [2, 4, 3, 163]}
+{"query_id": "eval_005", "user_query": "FAIR environmental data science python course", "expected_ids": [3, 188, 2, 194, 191, 128, 132, 189, 4]}
+{"query_id": "eval_006", "user_query": "python script for downloading water datasets jupyter notebook", "expected_ids": [2, 3, 4, 207, 241]}
+{"query_id": "eval_007", "user_query": "python course water data processing jupyter", "expected_ids": [3, 2, 163, 191, 4, 241, 64]}
+{"query_id": "eval_008", "user_query": "fair climate data science python tutorial", "expected_ids": [3, 2, 4, 188, 189, 1, 191]}
+{"query_id": "eval_009", "user_query": "process climate datasets open source python libraries", "expected_ids": [3, 2, 4, 210, 188, 241, 191]}
+{"query_id": "eval_010", "user_query": "python visualize climate data map", "expected_ids": [4, 2, 190, 3, 193, 241]}
+{"query_id": "eval_011", "user_query": "geospatial plotting with jupyter notebooks for water sci", "expected_ids": [4, 241, 2, 3, 163]}
+{"query_id": "eval_012", "user_query": "FAIR open source data viz tutorial", "expected_ids": [130, 128, 194, 4]}
+{"query_id": "eval_013", "user_query": "how to get a DOI for my climate data using github", "expected_ids": [5]}
+{"query_id": "eval_014", "user_query": "fair data principles for water science publication", "expected_ids": [1, 5, 189, 130, 137, 194, 2]}
+{"query_id": "eval_015", "user_query": "publishing research on hydroshare mygeohub", "expected_ids": [5, 1, 217]}
+{"query_id": "eval_016", "user_query": "what is fair science course", "expected_ids": [308, 194, 189, 1, 128, 188]}
+{"query_id": "eval_017", "user_query": "intro to FAIR data principles", "expected_ids": [130, 137, 128, 194]}
+{"query_id": "eval_018", "user_query": "FAIR for researchers training", "expected_ids": [194, 128, 130]}
+{"query_id": "eval_019", "user_query": "FAIR data principles course", "expected_ids": [130, 194, 128, 137]}
+{"query_id": "eval_020", "user_query": "getting started with FAIR data", "expected_ids": [130, 194, 128]}
+{"query_id": "eval_021", "user_query": "where to find FAIR resources for research", "expected_ids": [194, 130, 128, 189]}
+{"query_id": "eval_025", "user_query": "intro to water science modules", "expected_ids": [3, 189, 1, 192, 171, 126]}
+{"query_id": "eval_026", "user_query": "beginner water science course online", "expected_ids": [192, 3, 291]}
+{"query_id": "eval_027", "user_query": "water science basics learning module", "expected_ids": [3, 192, 189, 1, 4, 2]}
+{"query_id": "eval_028", "user_query": "how to get peak flow data from usgs", "expected_ids": [207, 277, 263]}
+{"query_id": "eval_029", "user_query": "USGS peak streamflow timeseries tutorial", "expected_ids": [126, 173, 277]}
+{"query_id": "eval_030", "user_query": "download usgs river flow history", "expected_ids": [207, 277, 263, 126]}
+{"query_id": "eval_032", "user_query": "ncdc download hourly rain gauge data", "expected_ids": [173]}
+{"query_id": "eval_033", "user_query": "national climate data center precip hourly tutorial", "expected_ids": [188, 3, 2]}
+{"query_id": "eval_034", "user_query": "how to get data from national elevation dataset", "expected_ids": [207]}
+{"query_id": "eval_035", "user_query": "NED elevation data access tutorial", "expected_ids": [291, 274, 277, 217, 203, 245]}
+{"query_id": "eval_036", "user_query": "course on using the national elevation dataset", "expected_ids": [291, 274, 277, 203, 266, 245]}
+{"query_id": "eval_038", "user_query": "nlcd landcover data download course", "expected_ids": [207, 124]}
+{"query_id": "eval_039", "user_query": "tutorial for acessing national land cover database", "expected_ids": [193, 190, 124, 263]}
+{"query_id": "eval_040", "user_query": "gssurgo download soil info", "expected_ids": [207]}
+{"query_id": "eval_041", "user_query": "how to get data from gridded soil survey geographic database", "expected_ids": [207]}
+{"query_id": "eval_042", "user_query": "downloading gsurgo soil data tutorial", "expected_ids": [207, 212, 277]}
+{"query_id": "eval_043", "user_query": "how to get climate data with python", "expected_ids": [2, 3, 4, 210, 188]}
+{"query_id": "eval_044", "user_query": "python course working with netcdf climate", "expected_ids": [2, 3, 178, 210, 4, 191]}
+{"query_id": "eval_045", "user_query": "learn to use python for weather data", "expected_ids": [241, 210, 3, 2, 266, 4]}
+{"query_id": "eval_046", "user_query": "gempack getting started sustainability 2019", "expected_ids": [16, 36, 41, 20, 42]}
+{"query_id": "eval_047", "user_query": "intro to gempek for sustainability modelling", "expected_ids": [36, 16, 187, 41, 186, 42, 191]}
+{"query_id": "eval_048", "user_query": "multi-scale analysis sustainability gempack course materials 2019", "expected_ids": [16, 36, 41, 42, 20, 187, 186, 37, 19, 17]}
+{"query_id": "eval_049", "user_query": "course population income growth global agriculture", "expected_ids": [38, 17, 150, 149, 40, 148, 19, 158, 37]}
+{"query_id": "eval_050", "user_query": "multi-scale analysis of sustainability land use 2019", "expected_ids": [42, 41, 20, 17, 16, 36, 37, 38, 187, 186]}
+{"query_id": "eval_051", "user_query": "impact of population on agricultural output and prices course", "expected_ids": [38, 17, 150, 39, 149, 40, 158, 18, 186]}
+{"query_id": "eval_052", "user_query": "sustainability economic scarcity food system 2019 course", "expected_ids": [18, 39, 158, 19, 40, 186, 187, 17, 38, 157]}
+{"query_id": "eval_053", "user_query": "multi-scale analysis of sustainability syllabus", "expected_ids": [41, 42, 20, 187, 36, 16, 37, 186, 38, 40, 18]}
+{"query_id": "eval_054", "user_query": "course on economic responses to global food scarcity", "expected_ids": [39, 18, 158, 40, 19, 186, 157, 187, 38, 148]}
+{"query_id": "eval_055", "user_query": "course on climate change economic impacts on undernutrition", "expected_ids": [40, 19, 153, 158, 39, 186, 157, 18]}
+{"query_id": "eval_056", "user_query": "multi-scale analysis sustainability undernutrition 2019 lecture", "expected_ids": [19, 40, 39, 18, 17, 186, 38, 42, 187, 41]}
+{"query_id": "eval_057", "user_query": "how does econ growth and climate change affect undernutrition", "expected_ids": [19, 40, 158, 157, 149, 17, 153, 38, 39, 18]}
+{"query_id": "eval_058", "user_query": "SIMPLE-G model training course 2019", "expected_ids": [20, 187, 41]}
+{"query_id": "eval_059", "user_query": "multi scale sustainability analysis simple g", "expected_ids": [41, 20, 36, 42, 16, 187, 37, 186, 38, 17]}
+{"query_id": "eval_060", "user_query": "sustainability model SIMPLE-G workshop", "expected_ids": [41, 20, 187, 42, 186, 37, 38, 17]}
+{"query_id": "eval_061", "user_query": "how to install gem pack", "expected_ids": [16, 36]}
+{"query_id": "eval_062", "user_query": "gempak setup guide", "expected_ids": [16, 36]}
+{"query_id": "eval_063", "user_query": "help installing gempack software", "expected_ids": [16, 36]}
+{"query_id": "eval_064", "user_query": "gempac manual pdf", "expected_ids": [16, 36]}
+{"query_id": "eval_065", "user_query": "how to use gempack guide", "expected_ids": [16, 36]}
+{"query_id": "eval_066", "user_query": "full gempack user manual documentation", "expected_ids": [16, 36]}
+{"query_id": "eval_067", "user_query": "gempack applied examples tutorial", "expected_ids": [16, 36]}
+{"query_id": "eval_068", "user_query": "course on implementing gempack models", "expected_ids": [16, 36]}
+{"query_id": "eval_069", "user_query": "gempack real world applications", "expected_ids": [16, 36]}
+{"query_id": "eval_103", "user_query": "simple-g mini models mygeohub", "expected_ids": [20, 186, 187]}
+{"query_id": "eval_106", "user_query": "getting started with gempack sustainability", "expected_ids": [16, 36, 41, 20]}
+{"query_id": "eval_107", "user_query": "multi-scale analysis of sustainability gempack 2022", "expected_ids": [36, 16, 42, 41, 20, 37, 187, 186, 40, 38]}
+{"query_id": "eval_108", "user_query": "gempak tutorial for sustainability course", "expected_ids": [16, 36, 41, 187, 20, 191, 186, 42]}
+{"query_id": "eval_109", "user_query": "multi-scale analysis sustainability class", "expected_ids": [41, 42, 20, 36, 16, 187, 37, 186, 38, 17]}
+{"query_id": "eval_110", "user_query": "sustainability population growth impacts 2022", "expected_ids": [37, 38, 17, 40, 42, 41, 19, 149, 36, 158]}
+{"query_id": "eval_111", "user_query": "course on population growth and sustainibility", "expected_ids": [37, 38, 149, 187, 186, 17, 41, 40, 19, 148]}
+{"query_id": "eval_112", "user_query": "course on population growth impacts on global agriculture and land use", "expected_ids": [38, 17, 148, 40, 37, 158, 19, 186, 149, 150]}
+{"query_id": "eval_113", "user_query": "multi scale sustainability analysis lecture 2022", "expected_ids": [41, 42, 20, 36, 187, 37, 16, 186, 38, 17]}
+{"query_id": "eval_114", "user_query": "sustainability class population income agriculture prices", "expected_ids": [38, 17, 39, 18, 40, 150, 186, 37, 19, 187]}
+{"query_id": "eval_115", "user_query": "sustainability economics food scarcity course 2022", "expected_ids": [39, 18, 158, 40, 186, 187, 19, 38, 157, 17]}
+{"query_id": "eval_116", "user_query": "multi scale analysis of sustainability global food system class", "expected_ids": [39, 18, 38, 40, 19, 17, 158, 186, 187, 42]}
+{"query_id": "eval_117", "user_query": "economic responces to scarcity in food system syllabus", "expected_ids": [39, 18, 157, 158, 151, 40, 19, 186, 148, 187]}
+{"query_id": "eval_118", "user_query": "sustainability course climate change economic growth undernutrition", "expected_ids": [40, 19, 157, 38, 158, 17, 39, 148, 186, 18]}
+{"query_id": "eval_119", "user_query": "multi scale analysis of sustainability and undernutrition 2022", "expected_ids": [40, 19, 39, 38, 18, 42, 17, 37, 186, 41]}
+{"query_id": "eval_120", "user_query": "course about economic impacts on undernutrition and climate", "expected_ids": [40, 19, 186, 157, 187, 158, 39, 148, 18, 38]}
+{"query_id": "eval_121", "user_query": "simple-g sustainability course on site 2022", "expected_ids": [41, 20, 42, 187, 36, 186]}
+{"query_id": "eval_122", "user_query": "multiscale sustainability analysis training SIMPLE-G", "expected_ids": [20, 41, 16, 36, 187, 42, 186, 37, 17, 38]}
+{"query_id": "eval_123", "user_query": "sustainability simpleg course", "expected_ids": [41, 20, 187, 42, 186, 36, 16, 37, 38]}
+{"query_id": "eval_124", "user_query": "multi scale sustainability course 2022", "expected_ids": [41, 42, 20, 187, 36, 37, 16, 186, 40, 38]}
+{"query_id": "eval_125", "user_query": "sustainability analysis 2022 small group presentations", "expected_ids": [42, 41, 20, 37, 36, 187, 16, 40, 186]}
+{"query_id": "eval_126", "user_query": "multiscale anlysis of sustainability course", "expected_ids": [41, 42, 20, 187, 36, 16, 186, 37, 38, 40]}
+{"query_id": "eval_127", "user_query": "gempack install guide", "expected_ids": [16, 36]}
+{"query_id": "eval_128", "user_query": "how to setup gempack manual", "expected_ids": [16, 36]}
+{"query_id": "eval_129", "user_query": "gempack user manual pdf", "expected_ids": [16, 36]}
+{"query_id": "eval_130", "user_query": "gempack for analysis course", "expected_ids": [16, 36]}
+{"query_id": "eval_131", "user_query": "how to use gempack for economic analysis", "expected_ids": [16, 36, 186]}
+{"query_id": "eval_132", "user_query": "learn gempack tutorial", "expected_ids": [16, 36]}
+{"query_id": "eval_133", "user_query": "gempack analysis examples course", "expected_ids": [16, 36]}
+{"query_id": "eval_134", "user_query": "other examples gempack supported analysis", "expected_ids": [16, 36]}
+{"query_id": "eval_135", "user_query": "more gempack anlysis examples", "expected_ids": [16, 36]}
+{"query_id": "eval_145", "user_query": "course catalog resources", "expected_ids": [308]}
+{"query_id": "eval_158", "user_query": "lecturs class sign up", "expected_ids": [308]}
+{"query_id": "eval_162", "user_query": "hands-on lab registration", "expected_ids": [291]}
+{"query_id": "eval_169", "user_query": "eaps datamine fair science class", "expected_ids": [64, 188]}
+{"query_id": "eval_170", "user_query": "FAIR principles course EAPS", "expected_ids": [130, 128, 194]}
+{"query_id": "eval_171", "user_query": "datamine fair overview course", "expected_ids": [188]}
+{"query_id": "eval_172", "user_query": "eaps datamine unix course", "expected_ids": [188, 64]}
+{"query_id": "eval_174", "user_query": "eaps fair unix skills datamine", "expected_ids": [64]}
+{"query_id": "eval_175", "user_query": "eaps datamine jupyter notebooks course", "expected_ids": [64, 163]}
+{"query_id": "eval_176", "user_query": "datamine fair eaps class", "expected_ids": [64, 188]}
+{"query_id": "eval_177", "user_query": "EAPS jupyter notebooks 1", "expected_ids": [64]}
+{"query_id": "eval_178", "user_query": "eaps datamine jupyter notebooks 2", "expected_ids": [64]}
+{"query_id": "eval_179", "user_query": "FAIR jupyter course EAPS sequel", "expected_ids": [64, 163, 3]}
+{"query_id": "eval_180", "user_query": "DataMine second jupyter notebooks class", "expected_ids": [64]}
+{"query_id": "eval_181", "user_query": "eaps datamine r examples course", "expected_ids": [188]}
+{"query_id": "eval_182", "user_query": "datamine fair r code eaps", "expected_ids": [64]}
+{"query_id": "eval_183", "user_query": "EAPS DataMine R part 1", "expected_ids": [64]}
+{"query_id": "eval_184", "user_query": "eaps datamine fair r 2", "expected_ids": [64]}
+{"query_id": "eval_185", "user_query": "datamine R examples 2 EAPS", "expected_ids": [64]}
+{"query_id": "eval_186", "user_query": "EAPS DataMine second r examples course", "expected_ids": [188]}
+{"query_id": "eval_187", "user_query": "eaps datamine containers class", "expected_ids": [64]}
+{"query_id": "eval_188", "user_query": "datamine FAIR virtual environments course", "expected_ids": [188, 64]}
+{"query_id": "eval_189", "user_query": "EAPS containers and virtual env datamine", "expected_ids": [64]}
+{"query_id": "eval_190", "user_query": "eaps datamine fair identifiers course", "expected_ids": [64]}
+{"query_id": "eval_191", "user_query": "FAIR identifiers eaps datamine", "expected_ids": [130, 64]}
+{"query_id": "eval_192", "user_query": "EAPS DataMine identifiers syllabus", "expected_ids": [64, 188]}
+{"query_id": "eval_193", "user_query": "eaps datamine purr course", "expected_ids": [188]}
+{"query_id": "eval_194", "user_query": "datamine FAIR repositories class eaps", "expected_ids": [64, 130]}
+{"query_id": "eval_195", "user_query": "what is the eaps datamine purr repository course", "expected_ids": [188]}
+{"query_id": "eval_196", "user_query": "eaps datamine fair course", "expected_ids": [64, 188]}
+{"query_id": "eval_197", "user_query": "datamine course organizing code and data", "expected_ids": [188, 248, 64]}
+{"query_id": "eval_198", "user_query": "fair data principles class EAPS", "expected_ids": [130, 128, 137, 131, 133, 142, 194]}
+{"query_id": "eval_199", "user_query": "eaps datamine fair data course", "expected_ids": [188, 64]}
+{"query_id": "eval_200", "user_query": "how to publish research code EAPS", "expected_ids": [5]}
+{"query_id": "eval_201", "user_query": "datamine class putting data out there", "expected_ids": [188, 248]}
+{"query_id": "eval_202", "user_query": "FAIR course building blocks", "expected_ids": [308, 188, 189]}
+{"query_id": "eval_203", "user_query": "building blocks for FAIR data managment", "expected_ids": [130, 128, 194]}
+{"query_id": "eval_207", "user_query": "intro to r for data analysis", "expected_ids": [248, 192]}
+{"query_id": "eval_208", "user_query": "r language tutorial for beginners", "expected_ids": [192]}
+{"query_id": "eval_209", "user_query": "r for stats basics", "expected_ids": [168]}
+{"query_id": "eval_210", "user_query": "python and r course", "expected_ids": [125, 178, 210, 163, 191, 192]}
+{"query_id": "eval_211", "user_query": "learn r vs python together", "expected_ids": [178, 192]}
+{"query_id": "eval_212", "user_query": "course for both R and python for data", "expected_ids": [125, 192, 210, 178, 3, 191]}
+{"query_id": "eval_213", "user_query": "what are repos git", "expected_ids": [5]}
+{"query_id": "eval_215", "user_query": "software repository 101", "expected_ids": [5]}
+{"query_id": "eval_216", "user_query": "containers vs vms course", "expected_ids": [289]}
+{"query_id": "eval_217", "user_query": "intro to docker and virtual machines tutorial", "expected_ids": [289]}
+{"query_id": "eval_218", "user_query": "virtualization and containers explained course", "expected_ids": [289]}
+{"query_id": "eval_219", "user_query": "how to use jupyter notebooks for beginners", "expected_ids": [163]}
+{"query_id": "eval_220", "user_query": "jupyiter notebook tutorial", "expected_ids": [163]}
+{"query_id": "eval_221", "user_query": "python jupyter notebook how to", "expected_ids": [163]}
+{"query_id": "eval_232", "user_query": "what to learn after linux basics", "expected_ids": [125]}
+{"query_id": "eval_237", "user_query": "what is jupyter notebook tutorial", "expected_ids": [163]}
+{"query_id": "eval_238", "user_query": "intro to jupyter notebooks course", "expected_ids": [163]}
+{"query_id": "eval_239", "user_query": "how to use jupyter notebook for beginners", "expected_ids": [163]}
+{"query_id": "eval_241", "user_query": "jupyter notebook setup python", "expected_ids": [163]}
+{"query_id": "eval_242", "user_query": "download jupyter notebook", "expected_ids": [163]}
+{"query_id": "eval_245", "user_query": "build a demo jupyter notebook", "expected_ids": [163]}
+{"query_id": "eval_249", "user_query": "how to edit file metadata course", "expected_ids": [139, 181]}
+{"query_id": "eval_250", "user_query": "change file properties metadata tutorial", "expected_ids": [181, 5]}
+{"query_id": "eval_251", "user_query": "edit metadat info class", "expected_ids": [139]}
+{"query_id": "eval_255", "user_query": "how to start learning r for data", "expected_ids": [248, 192]}
+{"query_id": "eval_256", "user_query": "r programming for beginners tutorial", "expected_ids": [192]}
+{"query_id": "eval_257", "user_query": "getting started with R stats", "expected_ids": [168, 192]}
+{"query_id": "eval_259", "user_query": "r studio for beginners tutorial", "expected_ids": [192]}
+{"query_id": "eval_266", "user_query": "code ocean learning platform", "expected_ids": [308]}
+{"query_id": "eval_267", "user_query": "r vs jupyter notebook", "expected_ids": [163]}
+{"query_id": "eval_268", "user_query": "should i learn r or jupyter notebook", "expected_ids": [163]}
+{"query_id": "eval_269", "user_query": "r and jupyter notebook what's the difference", "expected_ids": [163]}
+{"query_id": "eval_282", "user_query": "how to make a github repo", "expected_ids": [5]}
+{"query_id": "eval_283", "user_query": "what are github repositories for", "expected_ids": [5]}
+{"query_id": "eval_284", "user_query": "github repos tutorial for beginners", "expected_ids": [5]}
+{"query_id": "eval_286", "user_query": "github navigation basics", "expected_ids": [5]}
+{"query_id": "eval_288", "user_query": "how to use repositories in data world", "expected_ids": [289]}
+{"query_id": "eval_289", "user_query": "data.world repos tutorial", "expected_ids": [5]}
+{"query_id": "eval_290", "user_query": "dataworld repository training", "expected_ids": [248]}
+{"query_id": "eval_292", "user_query": "other repositories class notes", "expected_ids": [5]}
+{"query_id": "eval_294", "user_query": "flood frequency analysis and FDC tutorial", "expected_ids": [177, 176]}
+{"query_id": "eval_295", "user_query": "flow duraion curve for flood analysis course", "expected_ids": [177, 176]}
+{"query_id": "eval_296", "user_query": "hydrology flood frequency lecture", "expected_ids": [177, 171, 173, 192, 172, 175, 189]}
+{"query_id": "eval_297", "user_query": "how to separate baseflow from hydrograph", "expected_ids": [175, 173, 174]}
+{"query_id": "eval_299", "user_query": "methods for baseflow separation hydrology", "expected_ids": [173, 171]}
+{"query_id": "eval_300", "user_query": "timeseries forcasting stream flow tutorial", "expected_ids": [173, 192]}
+{"query_id": "eval_301", "user_query": "predict daily river discharge time series model", "expected_ids": [176, 173, 174]}
+{"query_id": "eval_302", "user_query": "how to use time series analsyis for streamflow", "expected_ids": [126, 176, 173]}
+{"query_id": "eval_303", "user_query": "how to find best parameters for timeseries model", "expected_ids": [169]}
+{"query_id": "eval_304", "user_query": "time series hyperparameter tuning course", "expected_ids": [169]}
+{"query_id": "eval_305", "user_query": "improving arima model accuracy parameter optimization", "expected_ids": [169]}
+{"query_id": "eval_306", "user_query": "cross validation for time series forecasting", "expected_ids": [169]}
+{"query_id": "eval_307", "user_query": "how to properly split time series data for validation", "expected_ids": [169]}
+{"query_id": "eval_308", "user_query": "ts cross-validation python", "expected_ids": [125]}
+{"query_id": "eval_309", "user_query": "processing ned to create dem for a study area", "expected_ids": [298, 217, 245, 203]}
+{"query_id": "eval_310", "user_query": "how to use ned data for custom elevation map", "expected_ids": [203, 279]}
+{"query_id": "eval_311", "user_query": "clip national elevation dataset for my research area", "expected_ids": [277, 291]}
+{"query_id": "eval_314", "user_query": "gssurgo clip to study area workflow", "expected_ids": [291]}
+{"query_id": "eval_317", "user_query": "nlcd land cover clip to study area", "expected_ids": [263]}
+{"query_id": "eval_319", "user_query": "how to make curve number map arcgis from soil and landuse", "expected_ids": [193]}
+{"query_id": "eval_320", "user_query": "combine soil data land use for curve number grid tutorial", "expected_ids": [193, 190, 291]}
+{"query_id": "eval_321", "user_query": "python course for proccessing climate data", "expected_ids": [3, 2, 210, 188, 241, 4]}
+{"query_id": "eval_322", "user_query": "working with climate data python tutorial", "expected_ids": [2, 3, 4, 188, 210, 191, 190]}
+{"query_id": "eval_323", "user_query": "how to analyze weather data in python", "expected_ids": [3, 4, 2, 210, 241, 193, 229]}
+{"query_id": "eval_324", "user_query": "how to plot rain data on a map", "expected_ids": [4, 173, 234, 294, 279]}
+{"query_id": "eval_325", "user_query": "visualizing percipitation data tutorial", "expected_ids": [4, 192, 173, 171]}
+{"query_id": "eval_326", "user_query": "rainfall data viz course", "expected_ids": [173, 188, 192, 189, 3, 291]}
+{"query_id": "eval_327", "user_query": "timeseries plots for river discharge data", "expected_ids": [176, 177, 175]}
+{"query_id": "eval_328", "user_query": "how to visualize streamflow dataset over time", "expected_ids": [126, 173, 192, 176]}
+{"query_id": "eval_329", "user_query": "exploring timeseries analysis for hydrology", "expected_ids": [173, 176, 175]}
+{"query_id": "eval_330", "user_query": "how to create fdc plot", "expected_ids": [168]}
+{"query_id": "eval_331", "user_query": "plot flow duratoin curve excel", "expected_ids": [176]}
+{"query_id": "eval_332", "user_query": "generate flow duration curve from streamflow data tutorial", "expected_ids": [176, 126, 173, 192]}
+{"query_id": "eval_333", "user_query": "how to visualize dem raster data", "expected_ids": [203, 298, 217, 277, 279]}
+{"query_id": "eval_334", "user_query": "geospatial raster visulization course DEM", "expected_ids": [279, 216, 217, 203, 294, 245, 277]}
+{"query_id": "eval_335", "user_query": "plotting digital elevation model data", "expected_ids": [203, 277, 217, 279, 216]}
+{"query_id": "eval_336", "user_query": "gis vector data soil classification tutorial", "expected_ids": [193, 291, 274, 266]}
+{"query_id": "eval_337", "user_query": "how to make a soil map with vector data", "expected_ids": [193, 203]}
+{"query_id": "eval_338", "user_query": "geospatial visualization course for soil types", "expected_ids": [193, 291, 266, 192, 190, 274, 4]}
+{"query_id": "eval_339", "user_query": "python climate data viz tutorial", "expected_ids": [4, 3, 2, 210, 190, 188, 193]}
+{"query_id": "eval_340", "user_query": "course python climate change graphs", "expected_ids": [4, 191, 190, 3, 188, 2, 210]}
+{"query_id": "eval_341", "user_query": "plotting climate data in pyhton", "expected_ids": [4, 2, 3, 210, 241, 190, 191]}
+{"query_id": "eval_342", "user_query": "how to download and process a dem", "expected_ids": [217, 203, 245, 277, 279]}
+{"query_id": "eval_343", "user_query": "digital elevation model data processing course", "expected_ids": [291, 217, 245, 274, 203, 266, 277]}
+{"query_id": "eval_344", "user_query": "tutorial for getting and using DEM files", "expected_ids": [203, 217, 277, 245, 291, 279]}
+{"query_id": "eval_345", "user_query": "trial module access", "expected_ids": [290, 300]}
+{"query_id": "eval_347", "user_query": "trial moduel", "expected_ids": [299]}
+{"query_id": "eval_348", "user_query": "how to get my code on github and mygeohub", "expected_ids": [5]}
+{"query_id": "eval_349", "user_query": "share research data github mygeohub", "expected_ids": [5, 289, 2]}
+{"query_id": "eval_350", "user_query": "uploading data to MyGeoHub from github", "expected_ids": [5]}
+{"query_id": "eval_351", "user_query": "how to download biodiversity data from NEON", "expected_ids": [212, 124, 2]}
+{"query_id": "eval_352", "user_query": "course NEON biodiversity data download csv", "expected_ids": [212, 124, 2]}
+{"query_id": "eval_353", "user_query": "accessing neon environmental data tutorial", "expected_ids": [212, 124, 2]}
+{"query_id": "eval_354", "user_query": "learn python from scratch", "expected_ids": [125, 178, 163, 210, 191]}
+{"query_id": "eval_355", "user_query": "intro to pyhton course", "expected_ids": [125, 178, 163, 210, 191, 266, 241]}
+{"query_id": "eval_356", "user_query": "python bascis how to start", "expected_ids": [125, 178, 163, 210, 191]}
+{"query_id": "eval_357", "user_query": "how to understand stremflow data", "expected_ids": [126, 173, 176, 171]}
+{"query_id": "eval_358", "user_query": "stream flow data 101", "expected_ids": [126, 173, 176, 192, 177, 175, 171]}
+{"query_id": "eval_359", "user_query": "hydrology streamflow data basics course", "expected_ids": [126, 192, 173, 175, 177, 189, 176]}
+{"query_id": "eval_360", "user_query": "shawn test module", "expected_ids": [299, 300]}
+{"query_id": "eval_363", "user_query": "python bootcamp for data justice in engineering", "expected_ids": [128, 194, 132, 248, 146, 137, 134]}
+{"query_id": "eval_364", "user_query": "FAIR data principles ml workshop for undergrads", "expected_ids": [194, 128, 130, 144, 146, 132, 137, 131]}
+{"query_id": "eval_365", "user_query": "learn ethical machine learning for engineering research", "expected_ids": [128, 194, 145, 144, 248, 146]}
+{"query_id": "eval_369", "user_query": "fair data prinicples and ethics course", "expected_ids": [130, 128, 194, 131, 142, 133, 137, 144]}
+{"query_id": "eval_370", "user_query": "data justice FAIR course", "expected_ids": [130, 128, 131, 133, 194, 142, 144, 137, 134]}
+{"query_id": "eval_371", "user_query": "what is fair data principles social justice", "expected_ids": [130, 128, 131, 137, 194, 142, 133]}
+{"query_id": "eval_372", "user_query": "justice data management analysis course", "expected_ids": [128, 131, 194, 134, 142, 133, 130, 144, 132]}
+{"query_id": "eval_373", "user_query": "data and justice class", "expected_ids": [142, 131, 128, 133, 130, 144, 137, 194, 134]}
+{"query_id": "eval_374", "user_query": "course on ethical data management and analysis", "expected_ids": [194, 128, 131, 130, 134, 137, 133, 142]}
+{"query_id": "eval_375", "user_query": "intro python data justice progrraming", "expected_ids": [132, 141, 128, 194, 142, 163, 144, 134, 125]}
+{"query_id": "eval_376", "user_query": "justice in data course python basics", "expected_ids": [132, 128, 194, 142, 144, 141, 134, 131, 130]}
+{"query_id": "eval_377", "user_query": "learn python for data ethics and social justice", "expected_ids": [194, 128, 132, 125, 146, 144, 137, 191]}
+{"query_id": "eval_378", "user_query": "justice in data course data access", "expected_ids": [133, 131, 128, 130, 134, 137, 142, 194, 144]}
+{"query_id": "eval_379", "user_query": "course abot ethical data acess", "expected_ids": [128, 194, 130, 134, 133, 188, 131, 142, 137]}
+{"query_id": "eval_380", "user_query": "who gets access to data ethics class", "expected_ids": [133, 128, 194]}
+{"query_id": "eval_381", "user_query": "justice in data intro to databases", "expected_ids": [134, 131, 137, 142, 144, 130, 132, 133, 128]}
+{"query_id": "eval_382", "user_query": "intro course on ethical databases and data storage", "expected_ids": [134, 128, 137, 131, 194, 133, 130, 142]}
+{"query_id": "eval_383", "user_query": "data justice and intro to data storage course", "expected_ids": [134, 128, 131, 194, 133, 137, 130, 142, 139]}
+{"query_id": "eval_384", "user_query": "jupyter notebook access csv file tutorial", "expected_ids": [163]}
+{"query_id": "eval_385", "user_query": "loading data in jupyter notebook practice", "expected_ids": [163]}
+{"query_id": "eval_386", "user_query": "importing data with jupyter notebook examples", "expected_ids": [163]}
+{"query_id": "eval_387", "user_query": "beginner python course jupyter", "expected_ids": [163, 125]}
+{"query_id": "eval_388", "user_query": "how to start coding python in jupyter notebook", "expected_ids": [163, 125]}
+{"query_id": "eval_389", "user_query": "intro to python programing jupyter", "expected_ids": [163, 125, 178]}
+{"query_id": "eval_390", "user_query": "justice in data principles course", "expected_ids": [130, 128, 142, 131, 194, 137, 133, 144, 134]}
+{"query_id": "eval_391", "user_query": "data justice and interoperability class", "expected_ids": [137, 134, 131, 133, 130, 128, 142, 146, 132, 139]}
+{"query_id": "eval_392", "user_query": "interopability principles for data ethics", "expected_ids": [137, 130, 142, 131, 146, 128]}
+{"query_id": "eval_393", "user_query": "course justice in data metadata", "expected_ids": [139, 137, 134, 131, 128, 130, 142, 194]}
+{"query_id": "eval_394", "user_query": "metadata provenance justice class", "expected_ids": [139, 131, 137, 133, 128, 130, 144]}
+{"query_id": "eval_395", "user_query": "introduction to data provenance and ethics", "expected_ids": [134, 131, 137, 139, 130, 142, 132, 128]}
+{"query_id": "eval_396", "user_query": "justice in data metadata creation course", "expected_ids": [139, 128, 194, 131, 137, 134, 130, 142]}
+{"query_id": "eval_397", "user_query": "ethical metadata course social justice", "expected_ids": [139, 128, 194, 137, 131, 130, 133, 134]}
+{"query_id": "eval_398", "user_query": "how to create metadata without bias", "expected_ids": [139, 130, 137, 141, 134, 131, 132, 146]}
+{"query_id": "eval_399", "user_query": "justice in data course data licensing", "expected_ids": [140, 133, 128, 130, 131, 137, 134, 194, 142]}
+{"query_id": "eval_400", "user_query": "course on ethical data usage and licensing", "expected_ids": [140, 128, 194, 188, 134, 133, 130]}
+{"query_id": "eval_401", "user_query": "data liscensing and data justice class", "expected_ids": [133, 130, 131, 137, 128, 142, 134, 194, 140]}
+{"query_id": "eval_402", "user_query": "justice in data course preprocessing", "expected_ids": [141, 128, 194, 132, 142, 144, 137, 130, 131]}
+{"query_id": "eval_403", "user_query": "how to preprocess data for fairness", "expected_ids": [141, 130, 132, 144, 131, 142, 128, 194, 145]}
+{"query_id": "eval_404", "user_query": "ethical data cleaning and prep", "expected_ids": [141, 130, 131, 139, 132, 142, 133]}
+{"query_id": "eval_405", "user_query": "justice in data anlytics course", "expected_ids": [142, 128, 144, 131, 130, 194, 134, 137, 133]}
+{"query_id": "eval_406", "user_query": "data analytics and social justice class", "expected_ids": [128, 194, 131, 144, 142, 130, 143, 137, 145]}
+{"query_id": "eval_407", "user_query": "course on ethics and data analysis", "expected_ids": [194, 128, 130, 131, 142, 144, 133]}
+{"query_id": "eval_408", "user_query": "justice in data visualization course", "expected_ids": [143, 194, 128, 142, 144, 131, 130, 137, 132]}
+{"query_id": "eval_409", "user_query": "data viz class social justice", "expected_ids": [128, 143, 131, 144, 194, 130, 142, 146, 133]}
+{"query_id": "eval_410", "user_query": "ethical data visualization and fairness", "expected_ids": [130, 143, 131, 142, 137, 144, 194, 128, 133]}
+{"query_id": "eval_411", "user_query": "machine learning course justice in data", "expected_ids": [144, 128, 194, 145, 142, 132, 130, 146, 131]}
+{"query_id": "eval_412", "user_query": "ethics of data ml intro", "expected_ids": [128, 194, 146, 130, 144, 142, 137, 145, 131]}
+{"query_id": "eval_413", "user_query": "intro to machine learning but with data ethics", "expected_ids": [194, 128, 144, 145, 248, 146, 132, 142]}
+{"query_id": "eval_414", "user_query": "justice in data ml algorithms course", "expected_ids": [144, 128, 194, 145, 132, 146, 142, 130, 131]}
+{"query_id": "eval_415", "user_query": "course on fairness and bias in machine learning algorithms", "expected_ids": [144, 194, 145, 128, 132, 130, 146, 142]}
+{"query_id": "eval_416", "user_query": "ethical machine learning class data justice", "expected_ids": [144, 145, 128, 194, 130, 146, 142, 132, 131]}
+{"query_id": "eval_417", "user_query": "justice in data course ml coding practice", "expected_ids": [128, 194, 146, 144, 142, 145, 130, 131, 132]}
+{"query_id": "eval_418", "user_query": "how to code for fairness in machine learning", "expected_ids": [144, 145, 132, 194, 146, 128, 141, 142]}
+{"query_id": "eval_419", "user_query": "ml ethics hands-on code", "expected_ids": [146, 194, 128, 144, 145, 132, 248]}
+{"query_id": "eval_420", "user_query": "my cool module course", "expected_ids": [308]}
+{"query_id": "eval_422", "user_query": "where is my cool module class", "expected_ids": [300, 313]}
+{"query_id": "eval_423", "user_query": "course on land use food security and environment", "expected_ids": [148, 41, 187, 186, 158, 38, 40, 17, 19]}
+{"query_id": "eval_424", "user_query": "intro to global food systems and land management", "expected_ids": [158, 148, 39, 38, 18, 17, 40, 19, 186, 157]}
+{"query_id": "eval_425", "user_query": "sustainability class about agriculture and environment", "expected_ids": [38, 17, 148, 41, 40, 187, 158, 19, 153, 186]}
+{"query_id": "eval_426", "user_query": "course how population and income affect the world", "expected_ids": [149, 38, 17, 186, 187, 148, 40, 37, 19]}
+{"query_id": "eval_427", "user_query": "global change drivers population income class", "expected_ids": [149, 38, 17, 158, 186, 37, 40, 19, 187]}
+{"query_id": "eval_428", "user_query": "population as a driver of global change course", "expected_ids": [149, 37, 38, 17, 186, 158, 40, 187, 190, 19]}
+{"query_id": "eval_429", "user_query": "course on productivity growth in agriculture worldwide", "expected_ids": [150, 38, 17, 40, 19, 148, 39, 158, 18]}
+{"query_id": "eval_430", "user_query": "global crop yields productivity trends class", "expected_ids": [150, 38, 17, 148, 158, 39, 18]}
+{"query_id": "eval_431", "user_query": "crop sector yields econ study", "expected_ids": [150, 38, 17, 153, 39, 40, 18, 19, 148, 155]}
+{"query_id": "eval_432", "user_query": "scarcity econmics course", "expected_ids": [151, 39, 18, 186]}
+{"query_id": "eval_433", "user_query": "how do economies deal with scarcity class", "expected_ids": [151, 39, 18, 186, 40]}
+{"query_id": "eval_434", "user_query": "course on economic responses to limited resources", "expected_ids": [151, 187, 186, 39, 18, 41, 40]}
+{"query_id": "eval_435", "user_query": "environmental security food and water course", "expected_ids": [187, 152, 41, 158, 157, 189]}
+{"query_id": "eval_436", "user_query": "course on food and water scarcity and environment", "expected_ids": [187, 41, 148, 39, 186, 18, 40, 152]}
+{"query_id": "eval_437", "user_query": "water food enviromental security studies", "expected_ids": [152, 158, 157, 39, 148, 18, 40, 19, 186]}
+{"query_id": "eval_438", "user_query": "agri and climate change impact course", "expected_ids": [153, 158, 38, 17, 40, 187, 188, 19, 186]}
+{"query_id": "eval_439", "user_query": "course on climate change's affect on agroculture", "expected_ids": [153, 158, 40, 38, 19, 17, 189]}
+{"query_id": "eval_440", "user_query": "env sci class climate change farming", "expected_ids": [153, 158, 188, 189, 148, 38, 1]}
+{"query_id": "eval_441", "user_query": "enviromental land services training", "expected_ids": [154, 191, 187]}
+{"query_id": "eval_442", "user_query": "college course for working with land and nature", "expected_ids": [154, 291, 274, 192, 245]}
+{"query_id": "eval_443", "user_query": "land based services qualification", "expected_ids": [154]}
+{"query_id": "eval_444", "user_query": "long term effects of biofuels on land", "expected_ids": [155, 38, 17, 153, 148, 41, 158]}
+{"query_id": "eval_445", "user_query": "biofuels land use change course", "expected_ids": [155, 38, 17, 187, 186]}
+{"query_id": "eval_446", "user_query": "biofuel driver land use change", "expected_ids": [155, 38, 17, 148, 158, 42, 153]}
+{"query_id": "eval_447", "user_query": "livestock processed food course", "expected_ids": [156]}
+{"query_id": "eval_448", "user_query": "ag class about livestock and food processing", "expected_ids": [156, 157, 17]}
+{"query_id": "eval_449", "user_query": "how livestock becomes processed food class", "expected_ids": [156]}
+{"query_id": "eval_450", "user_query": "nutrition and food security undergrad course", "expected_ids": [157, 158, 40, 19, 39, 148, 18, 186, 152]}
+{"query_id": "eval_451", "user_query": "course about global food security and nutrtion", "expected_ids": [158, 148, 157, 40, 19, 39, 187, 18, 186]}
+{"query_id": "eval_452", "user_query": "food scurity and nutrition module", "expected_ids": [157, 158, 19, 40, 152, 39, 148, 18]}
+{"query_id": "eval_453", "user_query": "global change food supply 2050 class", "expected_ids": [158, 40, 39, 19, 18, 38, 148, 157, 17, 186]}
+{"query_id": "eval_454", "user_query": "course on future of food systems and climate", "expected_ids": [158, 40, 39, 19, 148, 153, 18, 38, 186, 157]}
+{"query_id": "eval_455", "user_query": "food system 2050 university course", "expected_ids": [158, 39, 157, 40, 18, 19, 148, 186, 187, 156]}
+{"query_id": "eval_456", "user_query": "population and income lab section", "expected_ids": [149, 186]}
+{"query_id": "eval_468", "user_query": "how to start with python in jupyter", "expected_ids": [163, 125]}
+{"query_id": "eval_469", "user_query": "intro course jupiter and python", "expected_ids": [125, 178, 163, 210, 191, 3, 266]}
+{"query_id": "eval_470", "user_query": "getting started jupyter notebook python tutorial", "expected_ids": [163]}
+{"query_id": "eval_471", "user_query": "intro to data structures course", "expected_ids": [164, 248]}
+{"query_id": "eval_472", "user_query": "basic data structres", "expected_ids": [164]}
+{"query_id": "eval_473", "user_query": "data structures 101", "expected_ids": [164, 166]}
+{"query_id": "eval_474", "user_query": "python loops and functions if else", "expected_ids": [165, 125, 163, 132, 210, 191]}
+{"query_id": "eval_475", "user_query": "how to use loops functions and conditional statements", "expected_ids": [165, 125]}
+{"query_id": "eval_476", "user_query": "beginner programming course functions loops and conditions", "expected_ids": [165, 125]}
+{"query_id": "eval_477", "user_query": "advanced data struct and algorithms", "expected_ids": [166]}
+{"query_id": "eval_478", "user_query": "data structures 2 course", "expected_ids": [164, 166]}
+{"query_id": "eval_479", "user_query": "complex data structures class online", "expected_ids": [166, 164]}
+{"query_id": "eval_480", "user_query": "solving systems of equations optimization class", "expected_ids": [167]}
+{"query_id": "eval_481", "user_query": "how to find max value with system of equations", "expected_ids": [167]}
+{"query_id": "eval_482", "user_query": "system of eqns and optimzation course", "expected_ids": [167]}
+{"query_id": "eval_483", "user_query": "learn data viz regression", "expected_ids": [248, 168, 194]}
+{"query_id": "eval_484", "user_query": "data analysis course with visualization and regression", "expected_ids": [168, 192, 248]}
+{"query_id": "eval_485", "user_query": "intro to data vis and regression analysis", "expected_ids": [168, 248, 193]}
+{"query_id": "eval_486", "user_query": "montecarlo sim and time series analysis", "expected_ids": [169]}
+{"query_id": "eval_487", "user_query": "course on simulation monte carlo methods time series", "expected_ids": [169]}
+{"query_id": "eval_488", "user_query": "how to use monte carlo for time series modeling", "expected_ids": [169]}
+{"query_id": "eval_489", "user_query": "geospatal analysis course", "expected_ids": [170, 266, 241, 193, 187]}
+{"query_id": "eval_490", "user_query": "learn gis and spatial analysis", "expected_ids": [170, 266, 193, 241, 291, 187, 274]}
+{"query_id": "eval_491", "user_query": "how to do analysis with map data tutorial", "expected_ids": [193, 170, 190, 266]}
+{"query_id": "eval_492", "user_query": "what is the hydrologic cycle course", "expected_ids": [171, 192, 189, 274]}
+{"query_id": "eval_493", "user_query": "learn about the hydrolic cycle", "expected_ids": [171, 192, 126]}
+{"query_id": "eval_494", "user_query": "water cycle for college students", "expected_ids": [171, 192]}
+{"query_id": "eval_495", "user_query": "rainfall intensity effect on streamflow class", "expected_ids": [172, 173, 174, 177, 176, 175, 192]}
+{"query_id": "eval_496", "user_query": "how does heavy rain affect stream flow hydrology", "expected_ids": [172, 173, 177, 174, 175, 176, 192]}
+{"query_id": "eval_497", "user_query": "streamflow response to rain intensity course", "expected_ids": [172, 173, 174, 177, 176, 175, 192]}
+{"query_id": "eval_498", "user_query": "rainfall streamflow relationship course using live gage data", "expected_ids": [173, 126, 192, 177, 172, 176, 175]}
+{"query_id": "eval_499", "user_query": "how to analyze rainfall and streamflow from gauging stations", "expected_ids": [173, 172, 177, 175, 176, 174]}
+{"query_id": "eval_500", "user_query": "real time gage station data for streamflow modeling tutorial", "expected_ids": [173, 126, 176, 192]}
+{"query_id": "eval_501", "user_query": "watershed characteristics effect on streamflow course", "expected_ids": [174, 176, 172, 177, 175]}
+{"query_id": "eval_502", "user_query": "runoff generation vs watershed land use", "expected_ids": [174, 171, 177, 172, 175, 173, 176]}
+{"query_id": "eval_503", "user_query": "how does watershed geology affect streamflow hydrology", "expected_ids": [174, 177, 173, 279]}
+{"query_id": "eval_504", "user_query": "urbanization effect on streamlow hydrograph analysis", "expected_ids": [175, 177, 176, 173, 174, 171, 279, 216]}
+{"query_id": "eval_505", "user_query": "how to analyze hydrographs for urban runoff course", "expected_ids": [175, 177, 176, 174, 173, 192, 279, 216]}
+{"query_id": "eval_506", "user_query": "study streamflow changes from urbanization using hydrographs", "expected_ids": [175, 176, 177, 173, 174, 172, 171, 192]}
+{"query_id": "eval_507", "user_query": "FDC analysis for urbanization impact on streamflow course", "expected_ids": [176, 177, 175, 174, 172, 173, 192]}
+{"query_id": "eval_508", "user_query": "how does urbanization affect river flow hydrology tutorial", "expected_ids": [177, 175, 176, 174, 192, 173, 171]}
+{"query_id": "eval_509", "user_query": "urban hydrology course streamflow duration curves", "expected_ids": [176, 177, 175, 173, 192, 126, 174]}
+{"query_id": "eval_510", "user_query": "urbanization effect on streamflow flood frequency course", "expected_ids": [177, 176, 175, 174]}
+{"query_id": "eval_511", "user_query": "flood frequncy analysis for urban streams", "expected_ids": [177, 176, 175, 172, 173, 174]}
+{"query_id": "eval_512", "user_query": "how do cities change stream flow and flooding class", "expected_ids": [177, 176, 175, 172, 174, 173, 171, 192, 126]}
+{"query_id": "eval_513", "user_query": "python course common libraries", "expected_ids": [178, 125, 163, 210, 191, 241]}
+{"query_id": "eval_514", "user_query": "getting started with python libraries", "expected_ids": [178, 125, 163, 210, 191, 241]}
+{"query_id": "eval_515", "user_query": "intro to python packages and modules for beginners", "expected_ids": [125, 178, 163, 210, 191, 241]}
+{"query_id": "eval_516", "user_query": "what is a shapefile gis course", "expected_ids": [203, 179, 266, 291, 274, 263, 193]}
+{"query_id": "eval_517", "user_query": "shapefile tutorial for beginners", "expected_ids": [179, 203, 193]}
+{"query_id": "eval_518", "user_query": "how to work with .shp files", "expected_ids": [179, 203, 180]}
+{"query_id": "eval_519", "user_query": "what is a geojson file", "expected_ids": [180, 193, 190]}
+{"query_id": "eval_520", "user_query": "how to work with .geojson files", "expected_ids": [180, 193, 190, 179, 241]}
+{"query_id": "eval_521", "user_query": "geojason tutorial", "expected_ids": [180, 241, 266, 193]}
+{"query_id": "eval_522", "user_query": "what is a geotiff file tutorial", "expected_ids": [181, 193, 180, 210, 190]}
+{"query_id": "eval_523", "user_query": "how to work with geotiff files course", "expected_ids": [181, 193, 266, 210, 291, 203, 190]}
+{"query_id": "eval_524", "user_query": "geotif files for beginners", "expected_ids": [181, 193, 266, 190]}
+{"query_id": "eval_525", "user_query": "how to use jupyter", "expected_ids": [163]}
+{"query_id": "eval_526", "user_query": "jupytr notebook tutorial python", "expected_ids": [163, 125]}
+{"query_id": "eval_527", "user_query": "jupyter notebooks for beginners", "expected_ids": [163]}
+{"query_id": "eval_528", "user_query": "how to use jupyter notebooks", "expected_ids": [163]}
+{"query_id": "eval_529", "user_query": "jupiter notebook tutorial", "expected_ids": [163]}
+{"query_id": "eval_530", "user_query": "getting started with jupyter", "expected_ids": [163]}
+{"query_id": "eval_531", "user_query": "how to use jupyter notebooks course", "expected_ids": [163]}
+{"query_id": "eval_532", "user_query": "jupytur notebook for beginners", "expected_ids": [163]}
+{"query_id": "eval_533", "user_query": "intro to jupiter notebooks tutorial", "expected_ids": [163, 178]}
+{"query_id": "eval_534", "user_query": "how to use jupyter notebooks python", "expected_ids": [163]}
+{"query_id": "eval_535", "user_query": "getting started with jupyter notebooks", "expected_ids": [163]}
+{"query_id": "eval_536", "user_query": "jupyter for data analysis course", "expected_ids": [163, 64, 3]}
+{"query_id": "eval_537", "user_query": "sustainability economic modeling course simple-g gempack", "expected_ids": [36, 16, 187, 186, 20, 41, 38, 17]}
+{"query_id": "eval_538", "user_query": "multi-scale analysis course food energy water nexus", "expected_ids": [187, 41, 186, 39, 40, 18, 19, 42, 158]}
+{"query_id": "eval_539", "user_query": "computable equilibrium models for environmental policy training", "expected_ids": [187, 186, 20, 41, 191]}
+{"query_id": "eval_540", "user_query": "multiscale sustainability analysis training SIMPLE-G model", "expected_ids": [20, 41, 187, 36, 16, 42, 186, 37, 38, 17]}
+{"query_id": "eval_541", "user_query": "food energy water nexus modeling short course 2022", "expected_ids": [187, 158, 186, 40, 39, 18, 41, 38]}
+{"query_id": "eval_542", "user_query": "equilibrium modeling for sustainability policy course", "expected_ids": [187, 186, 20, 41, 42, 36, 39, 38, 40]}
+{"query_id": "eval_543", "user_query": "eaps datamine fair climate data course", "expected_ids": [188, 3, 2, 189, 4]}
+{"query_id": "eval_544", "user_query": "1 credit climate data science purdue", "expected_ids": [188, 3, 189, 2, 4, 5, 191, 234, 1]}
+{"query_id": "eval_545", "user_query": "prof huber EAPS datamine class", "expected_ids": [64, 188]}
+{"query_id": "eval_546", "user_query": "grad course FAIR climate data", "expected_ids": [188, 189, 3, 2, 1, 4, 5, 194]}
+{"query_id": "eval_547", "user_query": "reproducible science for hydrology and weather data class", "expected_ids": [189, 5, 1, 3, 2, 192, 4, 277]}
+{"query_id": "eval_548", "user_query": "how to make climate models and data FAIR", "expected_ids": [1, 189, 188, 3, 130, 2, 4, 5]}
+{"query_id": "eval_549", "user_query": "beginner python for geospatial analysis tutorial jupyter", "expected_ids": [163, 193, 241, 266, 190, 4, 210]}
+{"query_id": "eval_550", "user_query": "how to analyze geospatial data for sustainable food system with python", "expected_ids": [190, 193, 241, 158, 191, 39, 18]}
+{"query_id": "eval_551", "user_query": "learn to process gis data with python no programming experience", "expected_ids": [241, 266, 193, 210, 125, 291, 274, 190]}
+{"query_id": "eval_552", "user_query": "python for enviro sci students", "expected_ids": [191, 125, 3, 210, 178, 2, 241, 274]}
+{"query_id": "eval_553", "user_query": "data analysis environmental science python course", "expected_ids": [191, 3, 2, 210, 188, 190, 125, 193, 241]}
+{"query_id": "eval_554", "user_query": "how to use python for air quality modeling", "expected_ids": [191, 3, 2, 190, 210, 125]}
+{"query_id": "eval_555", "user_query": "rwater streamflow landuse change analysis", "expected_ids": [176, 177, 175, 174, 172, 173, 192, 263]}
+{"query_id": "eval_556", "user_query": "online hydrology R scripting module", "expected_ids": [192, 274, 5, 291, 277]}
+{"query_id": "eval_557", "user_query": "purdue hubzero hydrology visualization tool for students", "expected_ids": [192, 4, 274, 277, 263]}
+{"query_id": "eval_558", "user_query": "how to visualize map data python for beginners", "expected_ids": [193, 241, 190, 4, 266, 125, 191]}
+{"query_id": "eval_559", "user_query": "geospatial data extraction python jupyter notebook no experience", "expected_ids": [193, 241, 190, 266, 163]}
+{"query_id": "eval_560", "user_query": "beginner course processing gis files with python", "expected_ids": [241, 125, 266, 193, 210, 191, 190, 291]}
+{"query_id": "eval_561", "user_query": "undergrad research bootcamp python data justice", "expected_ids": [194, 132, 128, 248, 163, 3, 210]}
+{"query_id": "eval_562", "user_query": "FAIR data principles and ml for engineers course", "expected_ids": [128, 194, 130, 144, 137]}
+{"query_id": "eval_563", "user_query": "python machine learning for social justice undergrad self paced", "expected_ids": [194, 128, 132, 248, 125, 266, 3]}
+{"query_id": "eval_567", "user_query": "geospatial analysis for land use and land cover", "expected_ids": [170, 193, 190, 148, 38, 241, 17]}
+{"query_id": "eval_568", "user_query": "lulc classification using gis course", "expected_ids": [266, 193, 241, 291]}
+{"query_id": "eval_569", "user_query": "geospatial lulc mapping tutorial", "expected_ids": [241, 193, 266, 170, 4]}
+{"query_id": "eval_570", "user_query": "geospacial analysis lulc", "expected_ids": [170, 193, 190, 241, 294, 279]}
+{"query_id": "eval_571", "user_query": "land use land cover mapping course", "expected_ids": [148, 193, 291]}
+{"query_id": "eval_572", "user_query": "how to do lulc classification gis", "expected_ids": [193, 241, 210]}
+{"query_id": "eval_576", "user_query": "course for making a course and deleting it", "expected_ids": [308]}
+{"query_id": "eval_577", "user_query": "test course delete me class find", "expected_ids": [299, 300]}
+{"query_id": "eval_579", "user_query": "test module course", "expected_ids": [299]}
+{"query_id": "eval_580", "user_query": "where to find the test module", "expected_ids": [299, 300]}
+{"query_id": "eval_581", "user_query": "tets module sign up", "expected_ids": [290]}
+{"query_id": "eval_585", "user_query": "gis course lulc change", "expected_ids": [170]}
+{"query_id": "eval_586", "user_query": "how to do land use land cover change analysis", "expected_ids": [155, 190, 148, 38, 17]}
+{"query_id": "eval_587", "user_query": "geospatal analysis tutorial for lulc", "expected_ids": [170, 193, 241, 266, 190]}
+{"query_id": "eval_588", "user_query": "how to get dem data for a shapefile", "expected_ids": [203, 217, 216, 279, 298, 277]}
+{"query_id": "eval_589", "user_query": "geospatial course clip dem with shapefile", "expected_ids": [203, 216, 279, 217, 294]}
+{"query_id": "eval_590", "user_query": "hydrology access DEM using .shp file", "expected_ids": [203, 217, 279, 216, 277, 245, 294, 291]}
+{"query_id": "eval_591", "user_query": "geospatial exam 2 quizlet", "expected_ids": [170, 193, 190]}
+{"query_id": "eval_593", "user_query": "what is on the second geospatial test", "expected_ids": [170]}
+{"query_id": "eval_594", "user_query": "how to get data from usgs", "expected_ids": [207, 277, 212]}
+{"query_id": "eval_595", "user_query": "usgs earthexplorer download tutorial", "expected_ids": [207, 277, 210]}
+{"query_id": "eval_596", "user_query": "download usgs dem data", "expected_ids": [207, 277, 203, 217]}
+{"query_id": "eval_597", "user_query": "how to download usgs data tutorial", "expected_ids": [207, 277, 212]}
+{"query_id": "eval_598", "user_query": "get data from us geological survey site", "expected_ids": [207, 277, 203]}
+{"query_id": "eval_599", "user_query": "usgs earth explorer data download course", "expected_ids": [207, 124, 277, 2]}
+{"query_id": "eval_600", "user_query": "how to get usgs data for ecology class", "expected_ids": [207, 124, 277, 2, 212]}
+{"query_id": "eval_601", "user_query": "usgs data download eco", "expected_ids": [207, 212, 277, 2]}
+{"query_id": "eval_602", "user_query": "tutorial downloading geological survey data for ecology project", "expected_ids": [207, 212, 124, 2, 193, 274]}
+{"query_id": "eval_603", "user_query": "my module course page", "expected_ids": [299]}
+{"query_id": "eval_604", "user_query": "my moduel class", "expected_ids": [299]}
+{"query_id": "eval_605", "user_query": "syllabus for my module", "expected_ids": [299]}
+{"query_id": "eval_609", "user_query": "python for remote sensing satellite data course", "expected_ids": [210, 125, 229, 266, 241, 178, 2, 191]}
+{"query_id": "eval_610", "user_query": "how to use python for geostationary data manipulation", "expected_ids": [210, 229, 190, 241, 193, 266]}
+{"query_id": "eval_611", "user_query": "getting started python remote sensing tutorial", "expected_ids": [210, 241, 125, 266, 191, 2, 178, 229]}
+{"query_id": "eval_615", "user_query": "how to get NEON data for ecology", "expected_ids": [212, 124, 2, 191, 190]}
+{"query_id": "eval_616", "user_query": "NEON data access tutorial", "expected_ids": [124, 212, 289]}
+{"query_id": "eval_617", "user_query": "downloading ecological data from NEON", "expected_ids": [212, 124, 207, 2]}
+{"query_id": "eval_618", "user_query": "freshwater ecology biodiversity analysis class", "expected_ids": [214, 215, 124]}
+{"query_id": "eval_619", "user_query": "course on analyzing river and lake ecosystems", "expected_ids": [192, 214, 126, 191, 215, 189]}
+{"query_id": "eval_620", "user_query": "freshwater bio anaylsis methods course", "expected_ids": [214, 215]}
+{"query_id": "eval_621", "user_query": "freshwater ecology bio diversity class", "expected_ids": [214, 215, 174]}
+{"query_id": "eval_622", "user_query": "course on analyzing biodiversity in rivers", "expected_ids": [214, 124]}
+{"query_id": "eval_623", "user_query": "aquatic biodiversity analysis undergrad", "expected_ids": [214, 191, 124, 215]}
+{"query_id": "eval_624", "user_query": "course on lake metabolisim", "expected_ids": [215]}
+{"query_id": "eval_625", "user_query": "ecology class lake energy cycles", "expected_ids": [215, 214]}
+{"query_id": "eval_626", "user_query": "limnology study of lake metabolism", "expected_ids": [215, 214]}
+{"query_id": "eval_627", "user_query": "course on dem processing for twi", "expected_ids": [298, 245, 217, 216, 291, 279, 203, 294]}
+{"query_id": "eval_628", "user_query": "how to get topographic wetness index from dem", "expected_ids": [279, 216, 294, 203, 277, 298, 217]}
+{"query_id": "eval_629", "user_query": "geospatial hydrology TWI tutorial", "expected_ids": [216, 279, 294, 291, 192, 277, 241]}
+{"query_id": "eval_630", "user_query": "hpc for geospatial dem proccessing", "expected_ids": [217, 245, 279, 216, 298, 203, 291, 294]}
+{"query_id": "eval_631", "user_query": "hydrology science course access large DEM data", "expected_ids": [203, 217, 245, 277, 291, 274, 192, 279, 216]}
+{"query_id": "eval_632", "user_query": "geospatial high performance computing class with DEMs", "expected_ids": [217, 245, 291, 277, 274, 203, 298]}
+{"query_id": "eval_636", "user_query": "python geoprocessing online workshop", "expected_ids": [241, 266, 274, 125, 291, 191, 210, 178]}
+{"query_id": "eval_637", "user_query": "web modules for python geo data", "expected_ids": [241, 266, 193, 274, 2, 125, 190]}
+{"query_id": "eval_638", "user_query": "geospatial data processing with python coures", "expected_ids": [241, 266, 193, 210, 190, 291, 274]}
+{"query_id": "eval_640", "user_query": "where is the course called test", "expected_ids": [303]}
+{"query_id": "eval_648", "user_query": "demo course", "expected_ids": [309]}
+{"query_id": "eval_649", "user_query": "what is demo", "expected_ids": [309]}
+{"query_id": "eval_650", "user_query": "course named demo", "expected_ids": [309]}
+{"query_id": "eval_653", "user_query": "test class first module", "expected_ids": [299, 313, 300]}
+{"query_id": "eval_657", "user_query": "stream metabolism ecology class", "expected_ids": [215, 214]}
+{"query_id": "eval_658", "user_query": "what is stream metabolism in aquatic systems", "expected_ids": [215, 214]}
+{"query_id": "eval_659", "user_query": "upper division ecology course stream metabolism", "expected_ids": [215, 214]}
+{"query_id": "eval_661", "user_query": "syllabus for xzfg", "expected_ids": [308]}
+{"query_id": "eval_666", "user_query": "geostationary satellite data analysis course weather", "expected_ids": [234, 229, 210, 188]}
+{"query_id": "eval_667", "user_query": "how to analyze himawari satellite data using satpy", "expected_ids": [229, 210, 234, 193, 190, 2, 3]}
+{"query_id": "eval_668", "user_query": "intro course GOES satelite imagery interpretation python", "expected_ids": [210, 229, 266, 125, 241, 190, 193, 178, 234]}
+{"query_id": "eval_669", "user_query": "new test module course", "expected_ids": [299]}
+{"query_id": "eval_670", "user_query": "new test modul", "expected_ids": [299, 300]}
+{"query_id": "eval_671", "user_query": "how to enroll new test module", "expected_ids": [299, 300]}
+{"query_id": "eval_674", "user_query": "enroll in test module", "expected_ids": [299, 300, 290]}
+{"query_id": "eval_675", "user_query": "how to enroll in test module", "expected_ids": [299, 290, 300]}
+{"query_id": "eval_676", "user_query": "where is the test module class", "expected_ids": [299, 300, 313]}
+{"query_id": "eval_680", "user_query": "using satellite data to track storms course", "expected_ids": [234, 229, 210]}
+{"query_id": "eval_681", "user_query": "geostationary satelite training for weather analysis", "expected_ids": [234, 229, 210, 189]}
+{"query_id": "eval_682", "user_query": "course monitor weather hazards like fires aerosols with satellite data", "expected_ids": [234, 229, 210, 2]}
+{"query_id": "eval_683", "user_query": "how to animate satellite weather data course", "expected_ids": [234, 229, 192, 4, 210]}
+{"query_id": "eval_684", "user_query": "advanced geospatial weather visualization class", "expected_ids": [234, 4, 229, 193, 192, 210]}
+{"query_id": "eval_685", "user_query": "training for making animations from weather satellite imagery", "expected_ids": [234, 266, 229, 291, 210, 274]}
+{"query_id": "eval_686", "user_query": "gwtc pre workshop survey", "expected_ids": [296, 314]}
+{"query_id": "eval_687", "user_query": "GWTC preworkshop questionaire", "expected_ids": [296]}
+{"query_id": "eval_688", "user_query": "survey for the gwtc workshop", "expected_ids": [296, 297]}
+{"query_id": "eval_689", "user_query": "pre workshop servey link", "expected_ids": [314]}
+{"query_id": "eval_690", "user_query": "where is the survey before the workshop", "expected_ids": [314, 296]}
+{"query_id": "eval_691", "user_query": "cant find preworkshop survey", "expected_ids": [314, 296]}
+{"query_id": "eval_692", "user_query": "post workshop survery", "expected_ids": [297, 296]}
+{"query_id": "eval_693", "user_query": "feedback form for the leadership workshop", "expected_ids": [297, 296]}
+{"query_id": "eval_694", "user_query": "where is the end of workshop survey link", "expected_ids": [297]}
+{"query_id": "eval_701", "user_query": "waterscicon24 python geospatial workshop", "expected_ids": [241, 266, 291, 4, 274, 193, 210]}
+{"query_id": "eval_702", "user_query": "hands on python for geospatial data processing web module", "expected_ids": [241, 266, 193, 274, 210, 190, 291, 125]}
+{"query_id": "eval_703", "user_query": "WaterSciCon web based gis pyhton course", "expected_ids": [241, 291, 274, 266, 192, 3, 2]}
+{"query_id": "eval_704", "user_query": "waterscicon24 preworkshop survey", "expected_ids": [296]}
+{"query_id": "eval_705", "user_query": "where do i find the waterscicon survey", "expected_ids": [241]}
+{"query_id": "eval_706", "user_query": "watescicon24 workshop form", "expected_ids": [297, 296]}
+{"query_id": "eval_707", "user_query": "waterscicon24 survey", "expected_ids": [241]}
+{"query_id": "eval_708", "user_query": "feedback form for waterscicon 24 workshop", "expected_ids": [297, 296]}
+{"query_id": "eval_709", "user_query": "where is the survey for waterscicon", "expected_ids": [241]}
+{"query_id": "eval_713", "user_query": "geospatial dem processing hpc tutorial", "expected_ids": [217, 245, 291, 203, 298, 279]}
+{"query_id": "eval_714", "user_query": "hydrology science dem accessing course single job", "expected_ids": [245, 217, 203, 291, 274, 277, 216, 279]}
+{"query_id": "eval_715", "user_query": "hpc for geospatial data how to process dem", "expected_ids": [217, 245, 298, 203, 291, 279]}
+{"query_id": "eval_720", "user_query": "is there a class called just test?", "expected_ids": [299, 300]}
+{"query_id": "eval_722", "user_query": "purdue whpc data 101 for ml workshop github", "expected_ids": [248, 289]}
+{"query_id": "eval_723", "user_query": "beginner data prep for machine learning pandas tutorial", "expected_ids": [248, 125, 3]}
+{"query_id": "eval_724", "user_query": "sarah rodenbeck pandas presentation data", "expected_ids": [248]}
+{"query_id": "eval_725", "user_query": "hiden module test", "expected_ids": [313, 300, 299]}
+{"query_id": "eval_726", "user_query": "how to find the hidden module test", "expected_ids": [300, 299]}
+{"query_id": "eval_727", "user_query": "hidden test module access", "expected_ids": [300, 313, 299]}
+{"query_id": "eval_729", "user_query": "time series analysis and forecasting ml for hpc", "expected_ids": [169]}
+{"query_id": "eval_731", "user_query": "deep learning for timeseries forecasting", "expected_ids": [281]}
+{"query_id": "eval_732", "user_query": "how to use neural networks for time series prediction", "expected_ids": [281]}
+{"query_id": "eval_734", "user_query": "how to clean data for ml", "expected_ids": [248, 141, 3, 289]}
+{"query_id": "eval_735", "user_query": "data wrangling and prepocessing course", "expected_ids": [248, 266, 194]}
+{"query_id": "eval_736", "user_query": "tutorial data cleaning and transformation", "expected_ids": [141, 248, 193, 190]}
+{"query_id": "eval_737", "user_query": "democourse", "expected_ids": [309]}
+{"query_id": "eval_738", "user_query": "where is the demo class", "expected_ids": [309]}
+{"query_id": "eval_739", "user_query": "luke test module", "expected_ids": [299]}
+{"query_id": "eval_743", "user_query": "what is test2 class", "expected_ids": [313]}
+{"query_id": "eval_755", "user_query": "undergrad research python bootcamp data justice", "expected_ids": [194, 128, 132, 248, 163, 134, 266]}
+{"query_id": "eval_756", "user_query": "FAIR data principles machine learning for enginering research", "expected_ids": [130, 128, 144, 194, 137]}
+{"query_id": "eval_757", "user_query": "python ml course for undergrads research ethics self paced", "expected_ids": [194, 178, 128, 125, 163]}
+{"query_id": "eval_761", "user_query": "luke test moduel", "expected_ids": [299]}
+{"query_id": "eval_764", "user_query": "python script to get watershed shapefile from usgs site number", "expected_ids": [263, 241, 2]}
+{"query_id": "eval_765", "user_query": "use pynhd to get watershed polygon and save as shp", "expected_ids": [263, 203, 241, 291]}
+{"query_id": "eval_766", "user_query": "how to plot a watershed boundary for a usgs site with python", "expected_ids": [263, 241, 277, 4, 191, 193, 190]}
+{"query_id": "eval_767", "user_query": "i-guide forum 2024 pre workshop survey", "expected_ids": [296, 314]}
+{"query_id": "eval_768", "user_query": "iguide survey before workshop", "expected_ids": [314, 297, 296]}
+{"query_id": "eval_769", "user_query": "pre-workshop survey i-guide forum link", "expected_ids": [314, 296]}
+{"query_id": "eval_770", "user_query": "i-guide forum 2024 post workshop survey", "expected_ids": [297, 296]}
+{"query_id": "eval_771", "user_query": "survey for iguide workshop 2024", "expected_ids": [297, 296]}
+{"query_id": "eval_773", "user_query": "i-guide forum python geospatial workshop", "expected_ids": [241, 266, 193, 125, 210, 190, 291]}
+{"query_id": "eval_774", "user_query": "cybertraining hands on geospacial data with python", "expected_ids": [266, 291, 241, 274, 193, 210, 190]}
+{"query_id": "eval_775", "user_query": "I-GUIDE 2024 tutorial python data processing", "expected_ids": [178, 210, 125, 266, 248, 3, 241, 132, 163]}
+{"query_id": "eval_776", "user_query": "dem procesing assessment tutorial", "expected_ids": [217, 203, 245, 291, 216, 298, 279]}
+{"query_id": "eval_777", "user_query": "how to assess digital elevation model quality", "expected_ids": [279, 216, 294, 203, 217, 291]}
+{"query_id": "eval_778", "user_query": "DEM accuracy validation course", "expected_ids": [216, 279, 217, 245, 294]}
+{"query_id": "eval_786", "user_query": "intro to ndvi calucaltion", "expected_ids": [210]}
+{"query_id": "eval_788", "user_query": "beginner course ai image recognition", "expected_ids": [281]}
+{"query_id": "eval_789", "user_query": "learn AI image models basics", "expected_ids": [281]}
+{"query_id": "eval_790", "user_query": "ai image recongition models intro", "expected_ids": [281, 144]}
+{"query_id": "eval_794", "user_query": "how to get noaa precipitation for my study area shapefile", "expected_ids": [203]}
+{"query_id": "eval_795", "user_query": "download noaa precip data to shapefile", "expected_ids": [203]}
+{"query_id": "eval_796", "user_query": "accesing NOAA rainfall data with a .shp", "expected_ids": [173, 203]}
+{"query_id": "eval_797", "user_query": "python tutorial for processing usgs dem data for hydrology", "expected_ids": [277, 274, 291, 217, 241, 263, 203, 245]}
+{"query_id": "eval_798", "user_query": "geospatial data processing python hydrology training", "expected_ids": [241, 291, 274, 266, 3, 263, 2]}
+{"query_id": "eval_799", "user_query": "automate hydrology gis tasks with python course", "expected_ids": [274, 291, 241, 192, 3, 191, 266]}
+{"query_id": "eval_800", "user_query": "preworkshop survey apr 2025", "expected_ids": [296, 314]}
+{"query_id": "eval_801", "user_query": "april 2025 workshop survey link", "expected_ids": [297, 296]}
+{"query_id": "eval_802", "user_query": "pre-workshop survery for april", "expected_ids": [296]}
+{"query_id": "eval_803", "user_query": "post workshop survery april 2025", "expected_ids": [297, 296]}
+{"query_id": "eval_804", "user_query": "feedback form for apr 2025 workshop", "expected_ids": [297, 296, 314]}
+{"query_id": "eval_805", "user_query": "april workshop survey link", "expected_ids": [314, 297, 296]}
+{"query_id": "eval_806", "user_query": "how to get usgs dem data on aws", "expected_ids": [277, 207, 274, 203]}
+{"query_id": "eval_807", "user_query": "geospatial course visualize dem aws", "expected_ids": [277, 274, 203, 291, 245, 217, 298]}
+{"query_id": "eval_808", "user_query": "usgs hydrological science data access training", "expected_ids": [274, 291, 192, 277, 189, 2, 188, 207]}
+{"query_id": "eval_810", "user_query": "where to find the badge test module", "expected_ids": [290, 299]}
+{"query_id": "eval_812", "user_query": "dem processing for twi tutorial", "expected_ids": [298, 216, 279, 217, 294, 245, 203, 291]}
+{"query_id": "eval_813", "user_query": "hydrological science topographic wetness index course", "expected_ids": [216, 279, 294, 189, 192, 203]}
+{"query_id": "eval_814", "user_query": "geospatial dem analysis for hydrology", "expected_ids": [279, 216, 294, 203, 217, 277, 245]}
+{"query_id": "eval_816", "user_query": "where to find badge test m", "expected_ids": [290]}
+{"query_id": "eval_817", "user_query": "badgetest m module login", "expected_ids": [299, 300]}
+{"query_id": "eval_818", "user_query": "rcac deep learning short course purdue", "expected_ids": [281]}
+{"query_id": "eval_819", "user_query": "history of AI lecture series dr barezi", "expected_ids": [281]}
+{"query_id": "eval_820", "user_query": "unveiling mystery deep learning workshop rcac", "expected_ids": [281]}
+{"query_id": "eval_821", "user_query": "history of ai and deep learning course", "expected_ids": [281]}
+{"query_id": "eval_822", "user_query": "intro to deep learning what is it and how it started", "expected_ids": [281]}
+{"query_id": "eval_823", "user_query": "deep learning course ai winters 1960s", "expected_ids": [281]}
+{"query_id": "eval_824", "user_query": "history of ai and deep learning for beginners", "expected_ids": [281]}
+{"query_id": "eval_825", "user_query": "course on deep learning origins ai winter", "expected_ids": [281]}
+{"query_id": "eval_826", "user_query": "what is deep learning and how did it start", "expected_ids": [281]}
+{"query_id": "eval_828", "user_query": "course on cnns rnn and autoencoders for feature representation", "expected_ids": [281]}
+{"query_id": "eval_829", "user_query": "intro deep learning before transformers early attention", "expected_ids": [281]}
+{"query_id": "eval_830", "user_query": "deep learning foundations course cnns rnn", "expected_ids": [281]}
+{"query_id": "eval_832", "user_query": "discriminative models deep learning before transformers", "expected_ids": [281]}
+{"query_id": "eval_836", "user_query": "nsf funded workshop FAIR data management for grad students", "expected_ids": [128, 130, 131, 289, 189]}
+{"query_id": "eval_837", "user_query": "cyberinfrastructure training for streaming sensor data and hpc", "expected_ids": [289, 274, 291, 266, 245]}
+{"query_id": "eval_838", "user_query": "GeoEDF workflow library tutorial for scientific data", "expected_ids": [289, 274, 291, 241]}
+{"query_id": "eval_839", "user_query": "how to ingest sensor data with streamci api", "expected_ids": [289]}
+{"query_id": "eval_840", "user_query": "anvil streamci jupyter tutorial", "expected_ids": [163, 64, 3]}
+{"query_id": "eval_841", "user_query": "stream ci streaming data analytics course", "expected_ids": [289]}
+{"query_id": "eval_842", "user_query": "nsf workshop streaming sensor data FAIR principles", "expected_ids": [289, 188, 2]}
+{"query_id": "eval_843", "user_query": "cyberinfrastructure for researchers workshop purdue 2025", "expected_ids": [289, 274, 291]}
+{"query_id": "eval_844", "user_query": "hands on data wrangling workshop hpc travel support", "expected_ids": [289, 248]}
+{"query_id": "eval_845", "user_query": "cert test module online course", "expected_ids": [290]}
+{"query_id": "eval_846", "user_query": "where to find cert test module", "expected_ids": [290, 299, 300]}
+{"query_id": "eval_847", "user_query": "certifcation test modul", "expected_ids": [290, 299]}
+{"query_id": "eval_848", "user_query": "how to process hydrology dem data with python not qgis", "expected_ids": [291, 217, 274, 203, 245, 263, 241]}
+{"query_id": "eval_849", "user_query": "python for geospatial data opentopography tutorial", "expected_ids": [241, 210, 266, 193, 190, 291, 125, 178, 4]}
+{"query_id": "eval_850", "user_query": "cybertraining geospatial python hydrology", "expected_ids": [274, 291, 266, 241, 192, 263, 191]}
+{"query_id": "eval_851", "user_query": "preworkshop survey may 2025", "expected_ids": [296, 297, 314]}
+{"query_id": "eval_852", "user_query": "2025 may workshop survey", "expected_ids": [296, 297, 314]}
+{"query_id": "eval_853", "user_query": "where is the preworkshop survey for may", "expected_ids": [314, 296]}
+{"query_id": "eval_854", "user_query": "may 2025 workshop survey", "expected_ids": [296, 297]}
+{"query_id": "eval_855", "user_query": "post wokshop survey may 2025", "expected_ids": [297, 296]}
+{"query_id": "eval_856", "user_query": "feedback form for may workshop 2025", "expected_ids": [297, 296]}
+{"query_id": "eval_857", "user_query": "how to process dem for topographic wetness index", "expected_ids": [279, 216, 294, 203, 298, 217, 277, 245]}
+{"query_id": "eval_858", "user_query": "geospatial hydrology twi calculation course", "expected_ids": [216, 294, 279, 298, 192, 203]}
+{"query_id": "eval_859", "user_query": "twi from dem gis hydrologic modeling", "expected_ids": [216, 279, 294, 298, 203, 277, 217, 173, 245]}
+{"query_id": "eval_860", "user_query": "python script for processing USGS DEM hydrology", "expected_ids": [277, 274, 263, 291, 217, 279, 241]}
+{"query_id": "eval_861", "user_query": "geospatial python hydrology tutorial aws 3dep", "expected_ids": [274, 241, 277, 2, 291, 4, 3, 210]}
+{"query_id": "eval_862", "user_query": "python instead of arcgis for hydrology dem analysis", "expected_ids": [291, 274, 217, 203, 277, 263, 279, 216]}
+{"query_id": "eval_863", "user_query": "june 2025 preworkshop survey", "expected_ids": [296, 297, 314]}
+{"query_id": "eval_864", "user_query": "pre-workshop servey for june", "expected_ids": [296, 297]}
+{"query_id": "eval_865", "user_query": "survey before 2025 june workshop", "expected_ids": [296]}
+{"query_id": "eval_866", "user_query": "june 2025 post-workshop survery", "expected_ids": [296, 297]}
+{"query_id": "eval_867", "user_query": "where is the survey for the june workshop", "expected_ids": [297, 296]}
+{"query_id": "eval_868", "user_query": "post workshop feedback form june 2025", "expected_ids": [297, 296]}
+{"query_id": "eval_869", "user_query": "how to calculate twi from dem data tutorial", "expected_ids": [298, 216, 279, 294, 203, 217]}
+{"query_id": "eval_870", "user_query": "global dem processing for TWI index course", "expected_ids": [298, 216, 279, 294, 245, 217, 203, 291]}
+{"query_id": "eval_871", "user_query": "create topographic wetness index gis workflow", "expected_ids": [216, 279, 294, 291, 274, 298]}
+{"query_id": "eval_872", "user_query": "test module", "expected_ids": [299, 300, 313]}
+{"query_id": "eval_873", "user_query": "tst module", "expected_ids": [299, 313]}
+{"query_id": "eval_874", "user_query": "where is the test module course", "expected_ids": [299, 300]}
+{"query_id": "eval_875", "user_query": "test module canvas link", "expected_ids": [299, 300, 313]}
+{"query_id": "eval_876", "user_query": "my course says test module?? help", "expected_ids": [299, 300]}
+{"query_id": "eval_878", "user_query": "where is my test2 class", "expected_ids": [313]}
+{"query_id": "eval_881", "user_query": "test course login", "expected_ids": [303]}
+{"query_id": "eval_882", "user_query": "access my test course online", "expected_ids": [308, 303]}
+{"query_id": "eval_887", "user_query": "what is the class literally called 'test'", "expected_ids": [299]}
+{"query_id": "eval_889", "user_query": "test wrokshop", "expected_ids": [299]}
+{"query_id": "eval_892", "user_query": "certtest2", "expected_ids": [290]}
+{"query_id": "eval_893", "user_query": "certification test 2", "expected_ids": [290]}
+{"query_id": "eval_894", "user_query": "test 2 for cert", "expected_ids": [290]}
+{"query_id": "eval_895", "user_query": "cyberfaces platform tutorial", "expected_ids": [308, 266, 289]}
+{"query_id": "eval_896", "user_query": "how to build a course in CyberFaCES", "expected_ids": [308]}
+{"query_id": "eval_897", "user_query": "FAIR science online course creation intro", "expected_ids": [308, 188, 189, 194, 1]}
+{"query_id": "eval_898", "user_query": "how to find demo course", "expected_ids": [309]}
+{"query_id": "eval_899", "user_query": "demo test course enrollment", "expected_ids": [309]}
+{"query_id": "eval_900", "user_query": "handson tutorial course", "expected_ids": [308]}
+{"query_id": "eval_901", "user_query": "where to sign up for hands-on tutorial", "expected_ids": [308, 266]}
+{"query_id": "eval_902", "user_query": "hands on tutoral class", "expected_ids": [308]}
+{"query_id": "eval_903", "user_query": "anvil hpc docker tutorial", "expected_ids": [289]}
+{"query_id": "eval_905", "user_query": "apptainer vs docker for research computing course", "expected_ids": [289]}
+{"query_id": "eval_906", "user_query": "how to use geoedf for geospatial data", "expected_ids": [193, 190, 241, 266, 170]}
+{"query_id": "eval_907", "user_query": "geoedf workflow framework applications", "expected_ids": [289, 274, 241, 291]}
+{"query_id": "eval_908", "user_query": "geospatial data wrangling with geo edf yaml", "expected_ids": [193, 241, 190, 266]}
+{"query_id": "eval_909", "user_query": "testmodule2", "expected_ids": [313, 299, 300]}
+{"query_id": "eval_910", "user_query": "test module 2 course access", "expected_ids": [299, 313, 290]}
+{"query_id": "eval_911", "user_query": "where is test module two", "expected_ids": [313, 300]}
+{"query_id": "eval_912", "user_query": "ci4fair pre workshop survey link", "expected_ids": [314, 296]}
+{"query_id": "eval_913", "user_query": "where is the CI4Fair survey", "expected_ids": [314]}
+{"query_id": "eval_914", "user_query": "CI4Fiar pre-workshop survey", "expected_ids": [314, 296]}
+{"query_id": "eval_915", "user_query": "ci4fair workshop feedback form", "expected_ids": [314, 297]}
+{"query_id": "eval_916", "user_query": "post workshop survey ci4fair", "expected_ids": [314, 297, 296]}
+{"query_id": "eval_917", "user_query": "ci4fair suvey link after workshop", "expected_ids": [314]}
+{"query_id": "eval_930", "user_query": "a test moduel", "expected_ids": [299]}
+{"query_id": "eval_932", "user_query": "where is the 'a test module'", "expected_ids": [299, 300]}
+{"query_id": "eval_933", "user_query": "H2EDGE carbon capture epa flight data", "expected_ids": [2]}
+{"query_id": "eval_936", "user_query": "demo curriculum course", "expected_ids": [309]}
+{"query_id": "eval_938", "user_query": "democurriculum test description", "expected_ids": [299]}
+{"query_id": "eval_939", "user_query": "ci4fair test module i luk", "expected_ids": [299, 300]}
+{"query_id": "eval_940", "user_query": "i luk test module 1", "expected_ids": [299, 300]}
+{"query_id": "eval_941", "user_query": "test module for CI4Fair course", "expected_ids": [299]}
+{"query_id": "eval_942", "user_query": "public safety flooding test module", "expected_ids": [299]}
+{"query_id": "eval_943", "user_query": "course for flood public safety", "expected_ids": [177, 274, 291, 189, 126]}
+{"query_id": "eval_944", "user_query": "test module public safety in a flood", "expected_ids": [300]}
+{"query_id": "eval_945", "user_query": "carol's workshop test module", "expected_ids": [299]}
+{"query_id": "eval_947", "user_query": "carol test modle", "expected_ids": [299]}
+{"query_id": "eval_948", "user_query": "m gosch test module 1 cifair", "expected_ids": [299]}
+{"query_id": "eval_949", "user_query": "test modle 1 from m gosch", "expected_ids": [299]}
+{"query_id": "eval_950", "user_query": "CIFair m gosch course", "expected_ids": [314]}
+{"query_id": "eval_951", "user_query": "module course test module", "expected_ids": [299, 300]}
+{"query_id": "eval_952", "user_query": "test modle sign up", "expected_ids": [299, 300, 290]}
+{"query_id": "eval_953", "user_query": "ci4fair training module j", "expected_ids": [314]}
+{"query_id": "eval_954", "user_query": "test module j for ci4fair", "expected_ids": [299, 300]}
+{"query_id": "eval_956", "user_query": "ci4fair test module 1", "expected_ids": [314, 299]}
+{"query_id": "eval_957", "user_query": "austin course ci4fair", "expected_ids": [314]}
+{"query_id": "eval_958", "user_query": "test module 1 austin ci4fair", "expected_ids": [299]}
+{"query_id": "eval_959", "user_query": "test module ZL", "expected_ids": [299, 300, 313]}
+{"query_id": "eval_960", "user_query": "course ZL test module", "expected_ids": [299]}
+{"query_id": "eval_961", "user_query": "tets module zl", "expected_ids": [299, 313, 290, 300]}
+{"query_id": "eval_962", "user_query": "ci4fair test course", "expected_ids": [314]}
+{"query_id": "eval_964", "user_query": "what is ci4fair class", "expected_ids": [314]}
+{"query_id": "eval_969", "user_query": "create s3 bucket on anvil supercomputer", "expected_ids": [289]}
+{"query_id": "eval_976", "user_query": "how to prepare camels like dataset for usgs watersheds", "expected_ids": [263, 277, 207]}
+{"query_id": "eval_977", "user_query": "generate catchment attributes usgs like camels tutorial", "expected_ids": [263]}
+{"query_id": "eval_978", "user_query": "usgs basin attributes camels data prep", "expected_ids": [207]}
+{"query_id": "eval_979", "user_query": "usgs basins camels data prep course part 2", "expected_ids": [277, 263, 3]}
+{"query_id": "eval_980", "user_query": "processing hydrometeorlogical time series data like CAMELS for usgs", "expected_ids": [277, 173]}
+{"query_id": "eval_981", "user_query": "tutorial preparing CAMELS-like data for usgs watersheds", "expected_ids": [263, 192]}
+{"query_id": "eval_982", "user_query": "python workshop automate catchment characteristics for US watersheds", "expected_ids": [263, 241, 3, 191, 274, 291, 2]}
+{"query_id": "eval_983", "user_query": "how to get hydro and climate data for lots of watersheds in the US", "expected_ids": [263, 2, 277, 192, 207, 189]}
+{"query_id": "eval_984", "user_query": "large sample hydrology course automate meteorology", "expected_ids": [192, 274, 291, 189, 2]}
+{"query_id": "eval_988", "user_query": "camels pre workshop survey 2025", "expected_ids": [296, 297]}
+{"query_id": "eval_990", "user_query": "2025deconline camels presurvey", "expected_ids": [296, 297]}
+{"query_id": "eval_991", "user_query": "camels post workshop survey 2025", "expected_ids": [297, 296]}
+{"query_id": "eval_993", "user_query": "postworkshop survey camels", "expected_ids": [297]}

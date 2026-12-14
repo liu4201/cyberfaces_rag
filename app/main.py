@@ -46,7 +46,7 @@ _ = load_dotenv(find_dotenv()) # read local .env file
 api_key  = os.environ['ANVILGPT_API']
 
 
-RELOAD_SIGNAL = os.environ.get('DATA_FILE_PATH', './data.jsonl').replace('data.jsonl', '.reload') or os.environ.get('DATA_FILE2_PATH', './course_unit_map.jsonl')
+RELOAD_SIGNAL = os.environ.get('DATA_FILE_PATH', './summaries.jsonl').replace('summaries.jsonl', '.reload') or os.environ.get('DATA_FILE2_PATH', './course_unit_map.jsonl')
 
 def reload_data_if_needed(app):
     """Check for .reload signal and hot-reload data."""
@@ -303,8 +303,8 @@ def get_courses(question, vectordb, num_retrieval=num_retrieval):
     scores = [result[1] for result in results]
     docs, scores = resolve_summary_hits(docs, scores, num_retrieval)
 
-    #print(scores)
-    #print(f"semantic matches: {scores}")
+    print(scores)
+    print(f"semantic matches: {scores}")
 
     return docs, scores
     
@@ -374,7 +374,8 @@ def load_module2course_data():
                 
                 # 3. Add to dictionary (ensuring unit_id exists)
                 if unit_id is not None:
-                    unit_course_map[unit_id] = course_id
+                    #unit_course_map[unit_id] = course_id
+                    unit_course_map.setdefault(unit_id, []).append(course_id) # more than one parent
 
 
     return unit_course_map
@@ -442,12 +443,15 @@ def resolve_summary_hits(docs, scores, limit):
 def load_vectorDB_docs():
     # 1. Load each line of the jsonl file.
     
-    file_path = os.environ.get('DATA_FILE_PATH', './data.jsonl')
+    file_path = os.environ.get('DATA_FILE_PATH', './summaries.jsonl')
     
     loader = JSONLoader(
         file_path=file_path,
         #content_key="description", 
-        jq_schema='.description',      
+        #jq_schema='.description',   #using description
+        #jq_schema='.summary',
+        #jq_schema='.title',
+        jq_schema='((.description // "") + "\n\n" + (.summary // ""))',    #using description + summary
         json_lines=True,
         #metadata_func=metadata_func # Uncomment if using a custom metadata extractor
     )
@@ -461,15 +465,16 @@ def load_vectorDB_docs():
         for i, line in enumerate(f):
             original_data = json.loads(line.strip())
             if i+1 == docs[i].metadata["seq_num"]:
-                docs[i].metadata["id"] = original_data.get("id")
+                docs[i].metadata["id"] = original_data.get("unit_id")
                 docs[i].metadata["title"] = original_data.get("title")
-                docs[i].metadata["created_at"] = original_data.get("created_at")
-                docs[i].metadata["updated_at"] = original_data.get("updated_at")
-                docs[i].metadata["is_course"] = original_data.get("is_course")
+                #docs[i].metadata["created_at"] = original_data.get("created_at")
+                #docs[i].metadata["updated_at"] = original_data.get("updated_at")
+                #docs[i].metadata["is_course"] = original_data.get("is_course")
                 if not docs[i].page_content:
-                    docs[i].page_content = original_data.get("title")
+                    docs[i].page_content = original_data.get("title") #+ " | " + original_data.get("summary")
+                    #docs[i].page_content = original_data.get("title") + " | " + str(original_data.get("description"))
                 else:
-                    docs[i].page_content = original_data.get("title") + "|" + docs[i].page_content
+                    docs[i].page_content = original_data.get("title") + " | " + docs[i].page_content
     
     for doc in docs:
         doc.metadata["kind"] = UNIT_KIND
@@ -584,7 +589,7 @@ def get_courses_from_keywords(query, request, num_retrieval=num_retrieval):
     top_docs, top_scores = resolve_summary_hits(top_docs, top_scores, num_retrieval)
     #top_n = bm25.get_top_n(bm25_query, corpus, n=num_retrieval)
 
-    #print(f"keyword matches: {top_scores}")
+    print(f"keyword matches: {top_scores}")
 
     return top_docs, top_scores
 
@@ -733,10 +738,11 @@ def add_unit_parent(courses, scores, request):
 
     for i in range(len(scores)):
         unit_id = courses[i].metadata["id"]
-        parent_id = request.app.state.unit_course_map.get(unit_id)
-        if parent_id not in current_course_ids and parent_id is not None:
-            out_courses.append(request.app.state.docs_map[str(parent_id)])
-            out_scores.append(scores[i])
+        parent_ids = request.app.state.unit_course_map.get(unit_id)
+        for parent_id in parent_ids or []:
+            if parent_id not in current_course_ids and parent_id is not None and str(parent_id) in request.app.state.docs_map:
+                out_courses.append(request.app.state.docs_map[str(parent_id)])
+                out_scores.append(scores[i])
 
     # sort
     sorted_pairs = sorted(zip(out_scores, out_courses), key=lambda x: x[0], reverse=True)
@@ -1026,7 +1032,11 @@ def load_eval_mapping_unit2course(filepath, request):
 
             parent_course = set()
             for c in data['expected_ids']:
-                parent_course.add(request.app.state.unit_course_map.get(c)) 
+                #parent_course.add(request.app.state.unit_course_map.get(c)) 
+                courses = request.app.state.unit_course_map.get(c)
+                if courses:
+                    parent_course.update(courses)
+                    
             parent_course.discard(None)
     
             query_map[data['query_id']] = {
@@ -1195,11 +1205,24 @@ def my_search_function(q_id, info, method, request):
         keyword_docs, _ = get_courses_from_keywords(info['text'], request, num_retrieval=num_retrieval)
         positive_semantic_docs, _ = get_courses_with_threshold(info['text'], request.app.state.vectordb, num_retrieval=num_retrieval)
         positive_keyword_docs, _ = get_courses_with_threshold_from_keywords(info['text'], request, num_retrieval=num_retrieval)
+
+        # ==========#using this for testing semantic search only============
+        #keyword_docs=[]     
+        #positive_keyword_docs=[]
+        #===================================================================
+
+        # ==========#using this for testing keyword search only=============
+        #semantic_docs=[]
+        #positive_semantic_docs=[]
+        #===================================================================
         
         above_threshold_ids = set([doc.metadata["id"] for doc in positive_semantic_docs] + [doc.metadata["id"] for doc in positive_keyword_docs])
         parent_course = set()
         for c in above_threshold_ids:
-            parent_course.add(request.app.state.unit_course_map.get(c)) 
+            #parent_course.add(request.app.state.unit_course_map.get(c)) 
+            courses = request.app.state.unit_course_map.get(c)
+            if courses:
+                parent_course.update(courses)
         parent_course.discard(None)
 
         above_threshold_ids = above_threshold_ids | parent_course
@@ -1235,12 +1258,12 @@ def my_search_function(q_id, info, method, request):
 @app.post("/evaluate", response_model=List)
 def evaluate_fixed_pool(method: str, request: Request):
     if method.endswith("unit2course"):
-        mapping = load_eval_mapping_unit2course('./gemini_generate_dataset_updateByHuman.jsonl', request)
+        mapping = load_eval_mapping_unit2course('./final_evaluation_dataset_flat_relevant_only_filtered_nonempty.jsonl', request)
         if test_mode:
             mapping = load_eval_mapping_unit2course('./test.jsonl', request)
 
     else:
-        mapping = load_eval_mapping('./gemini_generate_dataset_updateByHuman.jsonl')
+        mapping = load_eval_mapping('./final_evaluation_dataset_flat_relevant_only_filtered_nonempty.jsonl')
         if test_mode:
             mapping = load_eval_mapping('./test.jsonl')
     results = []
