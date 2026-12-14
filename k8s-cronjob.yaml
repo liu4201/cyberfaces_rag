@@ -21,7 +21,9 @@ metadata:
   labels:
     app: cyberfaces-rag
 spec:
-  schedule: "*/15 * * * *"
+  # Twice a day, at 07:00 and 19:00 UTC (matches the live dev CronJob).
+  schedule: "0 7,19 * * *"
+  timeZone: "Etc/UTC"
   concurrencyPolicy: Forbid
   successfulJobsHistoryLimit: 3
   failedJobsHistoryLimit: 3
