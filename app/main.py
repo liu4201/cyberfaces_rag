@@ -377,10 +377,10 @@ def load_vectorDB_docs():
     loader = JSONLoader(
         file_path=file_path,
         #content_key="description", 
-        #jq_schema='.description', 
+        #jq_schema='.description',   #using description
         #jq_schema='.summary',
         #jq_schema='.title',
-        jq_schema='((.description // "") + "\n\n" + (.summary // ""))',    
+        jq_schema='((.description // "") + "\n\n" + (.summary // ""))',    #using description + summary
         json_lines=True,
         #metadata_func=metadata_func # Uncomment if using a custom metadata extractor
     )
@@ -1126,6 +1126,16 @@ def my_search_function(q_id, info, method, request):
         keyword_docs, _ = get_courses_from_keywords(info['text'], request, num_retrieval=num_retrieval)
         positive_semantic_docs, _ = get_courses_with_threshold(info['text'], request.app.state.vectordb, num_retrieval=num_retrieval)
         positive_keyword_docs, _ = get_courses_with_threshold_from_keywords(info['text'], request, num_retrieval=num_retrieval)
+
+        # ==========#using this for testing semantic search only============
+        #keyword_docs=[]     
+        #positive_keyword_docs=[]
+        #===================================================================
+
+        # ==========#using this for testing keyword search only=============
+        #semantic_docs=[]
+        #positive_semantic_docs=[]
+        #===================================================================
         
         above_threshold_ids = set([doc.metadata["id"] for doc in positive_semantic_docs] + [doc.metadata["id"] for doc in positive_keyword_docs])
         parent_course = set()
