@@ -105,7 +105,7 @@ Summaries of each unit's materials help SmartSearch match the right units. They 
 2. `/summarize` summarizes them with AnvilGPT and returns `{"summary", "model"}`. It does not touch any database.
 3. Laravel saves the result in `course_unit_summaries`. Laravel owns this table, so the RAG side never writes to it.
 4. The data-sync CronJob exports `summaries.jsonl` next to `data.jsonl`, with one row for every searchable unit (joined on `course_unit_summaries.unit_id = course_units.id`): `unit_id`, `title`, `description`, `summary` (`""` when the unit has none), `generator`, `summary_updated_at`. Searchable means `deleted_at IS NULL AND parent_id = 0 AND state = 1 AND visibility = 1 AND display_on_browse = 1 AND access IN (1, 2)`, so deleted, unpublished, hidden and restricted units and lessons inside modules are left out. This is enabled with `EXPORT_SUMMARIES=true` in `k8s-cronjob.yaml`.
-5. On reload, the search app indexes the summaries in ChromaDB and BM25 with `kind=summary`. When a summary matches a query, the unit's own record is returned in its place, so summary text never appears in results.
+5. Search does not use the summaries at the moment: semantic search (ChromaDB) and keyword search (BM25) both index the units only (`title | description` from `data.jsonl`). `summaries.jsonl` is still exported, but the search app does not read it.
 
 **`POST /summarize`** (code: `app/summarize.py`)
 

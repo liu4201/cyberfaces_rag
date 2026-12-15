@@ -63,17 +63,15 @@ def reload_data_if_needed(app):
         except Exception as e:
             print(f"Warning: could not close old vectordb client: {e}")
 
-        vectordb, docs, summary_docs = load_vectorDB_docs()
-        index_docs = docs + summary_docs  # BM25 corpus order
+        vectordb, docs = load_vectorDB_docs()
         unit_course_map = load_module2course_data()
-        bm25_obj, stemmer = load_keyword_docs(index_docs)
-        docs_map = {str(doc.metadata["id"]): doc for doc in docs}  # units only, never summaries
+        bm25_obj, stemmer = load_keyword_docs(docs)
+        docs_map = {str(doc.metadata["id"]): doc for doc in docs}
 
         # Atomic swap of app.state
         app.state.docs_map = docs_map
         app.state.vectordb = vectordb
         app.state.docs = docs
-        app.state.index_docs = index_docs
         app.state.bm25_obj = bm25_obj
         app.state.stemmer = stemmer
         app.state.unit_course_map = unit_course_map
@@ -98,11 +96,10 @@ async def lifespan(app: FastAPI):
         print(f"Removed stale reload signal: {RELOAD_SIGNAL}")
 
     print("Loading Data...")
-    vectordb, docs, summary_docs = load_vectorDB_docs()
-    index_docs = docs + summary_docs  # BM25 corpus order: units, then kind=summary docs
+    vectordb, docs = load_vectorDB_docs()
     unit_course_map = load_module2course_data()
-    bm25_obj, stemmer = load_keyword_docs(index_docs)
-    docs_map = {str(doc.metadata["id"]): doc for doc in docs} # to find the original doc with doc id (units only)
+    bm25_obj, stemmer = load_keyword_docs(docs)
+    docs_map = {str(doc.metadata["id"]): doc for doc in docs} # to find the original doc with doc id
 
     print("Loading Models...")
     base_model, advance_model = load_rerankers()
@@ -110,7 +107,6 @@ async def lifespan(app: FastAPI):
     # Store them in app.state
     app.state.vectordb = vectordb
     app.state.docs = docs
-    app.state.index_docs = index_docs
     app.state.bm25_obj = bm25_obj
     app.state.stemmer = stemmer
     app.state.docs_map = docs_map
@@ -293,15 +289,13 @@ def score_with_llm(length, documents, question):
 
 @timer_decorator
 def get_courses(question, vectordb, num_retrieval=num_retrieval):
-    # Fetch extra so that after merging summary hits into their units we still have num_retrieval.
-    results = vectordb.similarity_search_with_relevance_scores(question, k=num_retrieval * 2)
+    results = vectordb.similarity_search_with_relevance_scores(question, k=num_retrieval)
     #docs = vectordb.similarity_search(question,k=num_retrieval)
     #results = vectordb.similarity_search_with_score(question,k=num_retrieval)
     # for doc in docs:
     #     print(doc.metadata)
     docs = [result[0] for result in results]
     scores = [result[1] for result in results]
-    docs, scores = resolve_summary_hits(docs, scores, num_retrieval)
 
     print(scores)
     print(f"semantic matches: {scores}")
@@ -311,14 +305,13 @@ def get_courses(question, vectordb, num_retrieval=num_retrieval):
 
 @timer_decorator
 def get_courses_with_threshold(question, vectordb, num_retrieval=num_retrieval):
-    results = vectordb.similarity_search_with_relevance_scores(question, k=num_retrieval * 2)
+    results = vectordb.similarity_search_with_relevance_scores(question, k=num_retrieval)
     #docs = vectordb.similarity_search(question,k=num_retrieval)
     #results = vectordb.similarity_search_with_score(question,k=num_retrieval)
     # for doc in docs:
     #     print(doc.metadata)
     docs = [result[0] for result in results]
     scores = [result[1] for result in results]
-    docs, scores = resolve_summary_hits(docs, scores, num_retrieval)
 
     out_scores = scores
     out_docs = docs
@@ -369,7 +362,7 @@ def load_module2course_data():
                 original_data = json.loads(line.strip())
                 
                 # 2. Extract the IDs
-                unit_id = original_data.get("id")
+                unit_id = original_data.get("unit_id")  # not "id": that is the map row's own id
                 course_id = original_data.get("course_id")
                 
                 # 3. Add to dictionary (ensuring unit_id exists)
@@ -379,66 +372,6 @@ def load_module2course_data():
 
 
     return unit_course_map
-
-UNIT_KIND = "unit"
-SUMMARY_KIND = "summary"
-
-def load_summary_docs(unit_ids):
-    """Load material summaries exported from course_unit_summaries.
-
-    Returns one Document per summary with metadata kind=summary and id=unit_id.
-    A missing file (summaries export not enabled yet) yields no documents.
-    """
-    data_path = os.environ.get('DATA_FILE_PATH', './data.jsonl')
-    file_path = os.environ.get(
-        'SUMMARIES_FILE_PATH',
-        os.path.join(os.path.dirname(data_path) or '.', 'summaries.jsonl'))
-    if not os.path.exists(file_path):
-        print(f"No summaries file at {file_path}; indexing units only.")
-        return []
-
-    summary_docs = []
-    with open(file_path, 'r', encoding='utf-8') as f:
-        for line in f:
-            if not line.strip():
-                continue
-            try:
-                row = json.loads(line)
-            except json.JSONDecodeError:
-                continue
-            unit_id, summary = row.get("unit_id"), (row.get("summary") or "").strip()
-            # Skip summaries for units that are not in the course_units export.
-            if unit_id is None or not summary or str(unit_id) not in unit_ids:
-                continue
-            summary_docs.append(Document(
-                page_content=summary,
-                metadata={"id": unit_id, "kind": SUMMARY_KIND,
-                          "generator": row.get("generator") or ""}))
-    print(f"Loaded {len(summary_docs)} summaries from {file_path}")
-    return summary_docs
-
-def resolve_summary_hits(docs, scores, limit):
-    """Replace kind=summary hits with their unit's own document.
-
-    Summary text must never be returned to the app. Results are ranked best
-    first, so a unit keeps the better of its unit-hit and summary-hit scores.
-    """
-    docs_map = app.state.docs_map
-    out_docs, out_scores, seen = [], [], set()
-    for doc, score in zip(docs, scores):
-        if doc.metadata.get("kind") == SUMMARY_KIND:
-            doc = docs_map.get(str(doc.metadata.get("id")))
-            if doc is None:
-                continue
-        key = str(doc.metadata["id"])
-        if key in seen:
-            continue
-        seen.add(key)
-        out_docs.append(doc)
-        out_scores.append(score)
-        if len(out_docs) >= limit:
-            break
-    return out_docs, out_scores
 
 def load_vectorDB_docs():
     # 1. Load each line of the jsonl file.
@@ -475,14 +408,6 @@ def load_vectorDB_docs():
                     #docs[i].page_content = original_data.get("title") + " | " + str(original_data.get("description"))
                 else:
                     docs[i].page_content = original_data.get("title") + " | " + docs[i].page_content
-    
-    for doc in docs:
-        doc.metadata["kind"] = UNIT_KIND
-
-    # Material summaries are indexed alongside the units (kind=summary) so they
-    # help the right unit match, but resolve_summary_hits() replaces them with
-    # their unit before anything is returned.
-    summary_docs = load_summary_docs({str(doc.metadata["id"]) for doc in docs})
 
     embeddings = HuggingFaceEmbeddings(model_name= "sentence-transformers/" + "all-mpnet-base-v2")
     
@@ -497,7 +422,7 @@ def load_vectorDB_docs():
     # Chroma handles the embedding automatically upon adding documents.
     if is_dir_empty(persist_directory):
         vectordb = Chroma.from_documents(
-            documents=docs + summary_docs,
+            documents=docs,
             embedding=embeddings,
             persist_directory=persist_directory,
             collection_metadata={"hnsw:space": "cosine"}  # use consine distance instead of L2
@@ -517,7 +442,7 @@ def load_vectorDB_docs():
     print(f"Data from {file_path} successfully embedded and stored in {persist_directory}")
 
     #semantic_retriever = vectordb.as_retriever(search_kwargs={"k": num_retrieval})
-    return vectordb, docs, summary_docs
+    return vectordb, docs
 
 @app.post("/search_semantic", response_model=List)
 def search_semantic_from_all_courses(question: str, request: Request):
@@ -579,14 +504,13 @@ def get_courses_from_keywords(query, request, num_retrieval=num_retrieval):
     doc_scores = request.app.state.bm25_obj.get_scores(bm25_query)
 
     # Get top N results
-    top_n_indices = np.argsort(doc_scores)[::-1][:num_retrieval * 2]  # extra room for summary hits
+    top_n_indices = np.argsort(doc_scores)[::-1][:num_retrieval]
     #max_score = np.max(doc_scores)
     #min_score = np.min(doc_scores)
 
    #top_scores = [(doc_scores[i]-min_score)/(max_score-min_score) for i in top_n_indices]
     top_scores = [doc_scores[i]/len(bm25_query) for i in top_n_indices] # apply Query-Length Normalization
-    top_docs = [request.app.state.index_docs[i] for i in top_n_indices]  # units + summaries, same order as the BM25 corpus
-    top_docs, top_scores = resolve_summary_hits(top_docs, top_scores, num_retrieval)
+    top_docs = [request.app.state.docs[i] for i in top_n_indices]  # from chorma vectorbase instead of bm25_docs
     #top_n = bm25.get_top_n(bm25_query, corpus, n=num_retrieval)
 
     print(f"keyword matches: {top_scores}")
@@ -607,14 +531,13 @@ def get_courses_with_threshold_from_keywords(query, request, num_retrieval=num_r
     doc_scores = request.app.state.bm25_obj.get_scores(bm25_query)
 
     # Get top N results
-    top_n_indices = np.argsort(doc_scores)[::-1][:num_retrieval * 2]  # extra room for summary hits
+    top_n_indices = np.argsort(doc_scores)[::-1][:num_retrieval]
     #max_score = np.max(doc_scores)
     #min_score = np.min(doc_scores)
 
    #top_scores = [(doc_scores[i]-min_score)/(max_score-min_score) for i in top_n_indices]
     top_scores = [doc_scores[i]/len(bm25_query) for i in top_n_indices] # apply Query-Length Normalization
-    top_docs = [request.app.state.index_docs[i] for i in top_n_indices]  # units + summaries, same order as the BM25 corpus
-    top_docs, top_scores = resolve_summary_hits(top_docs, top_scores, num_retrieval)
+    top_docs = [request.app.state.docs[i] for i in top_n_indices]  # from chorma vectorbase instead of bm25_docs
     #top_n = bm25.get_top_n(bm25_query, corpus, n=num_retrieval)
 
     out_scores = top_scores

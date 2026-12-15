@@ -20,7 +20,8 @@ Contract agreed with the CyberFaCES (Laravel) team:
 
 This endpoint does NOT touch any database. Laravel stores the result in
 `course_unit_summaries`; the data-sync job exports that table to
-summaries.jsonl, and app/main.py indexes it in ChromaDB with kind=summary.
+summaries.jsonl. Search (app/main.py) does not use the summaries at the
+moment: semantic and keyword search both index the units only.
 
 Material text is UNTRUSTED (notebooks come from public GitHub repos and may
 contain instructions aimed at the model). It is wrapped in delimiters, the
