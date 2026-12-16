@@ -195,11 +195,12 @@ if [ "$EXPORT_SUMMARIES" = "true" ] && \
     SUMMARIES_CHANGED=1
 fi
 
-# 3. Clear chromaDB ONLY when an embedded corpus (data.jsonl or summaries.jsonl)
-#    changed, so it gets rebuilt on next reload. A mapping-only change is
-#    reloaded without re-embedding (the parent-course lookup does not touch the
-#    vector store).
-if { [ "$DATA_CHANGED" -eq 1 ] || [ "$SUMMARIES_CHANGED" -eq 1 ]; } && [ -d "$CHROMADB_DIR" ]; then
+# 3. Clear chromaDB ONLY when the embedded corpus (data.jsonl) changed, so it
+#    gets rebuilt on next reload. A mapping-only or summaries-only change is
+#    reloaded without re-embedding: the parent-course lookup does not touch the
+#    vector store, and search does not embed summaries.jsonl yet. If summaries
+#    are ever embedded (see jq_schema in app/main.py), add SUMMARIES_CHANGED here.
+if [ "$DATA_CHANGED" -eq 1 ] && [ -d "$CHROMADB_DIR" ]; then
     rm -rf "${CHROMADB_DIR:?}"/*
     echo "Cleared chromaDB directory: $CHROMADB_DIR"
 fi
