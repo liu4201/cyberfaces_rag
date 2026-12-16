@@ -336,6 +336,10 @@ def get_courses_with_threshold(question, vectordb, num_retrieval=num_retrieval):
 
 app = FastAPI(title="Cyberfaces Smartsearch API", lifespan=lifespan)
 
+# POST /summarize: Laravel sends a unit's materials, gets {"summary", "model"} back (no DB access)
+from app.summarize import router as summarize_router
+app.include_router(summarize_router)
+
 @app.get("/healthz")
 async def healthz():
     return {"status": "ok"}
@@ -364,7 +368,7 @@ def load_module2course_data():
                 original_data = json.loads(line.strip())
                 
                 # 2. Extract the IDs
-                unit_id = original_data.get("id")
+                unit_id = original_data.get("unit_id")  # not "id": that is the map row's own id
                 course_id = original_data.get("course_id")
                 
                 # 3. Add to dictionary (ensuring unit_id exists)
@@ -383,10 +387,10 @@ def load_vectorDB_docs():
     loader = JSONLoader(
         file_path=file_path,
         #content_key="description", 
-        jq_schema='.description', 
+        jq_schema='.description',   #using description
         #jq_schema='.summary',
         #jq_schema='.title',
-        #jq_schema='((.description // "") + "\n\n" + (.summary // ""))',    
+        #jq_schema='((.description // "") + "\n\n" + (.summary // ""))',    #using description + summary
         json_lines=True,
         #metadata_func=metadata_func # Uncomment if using a custom metadata extractor
     )
@@ -406,13 +410,11 @@ def load_vectorDB_docs():
                 #docs[i].metadata["updated_at"] = original_data.get("updated_at")
                 #docs[i].metadata["is_course"] = original_data.get("is_course")
                 if not docs[i].page_content:
-                    docs[i].page_content = original_data.get("title") #+ "|" + original_data.get("summary")
-                    #docs[i].page_content = original_data.get("title") + "|" + str(original_data.get("description"))
+                    docs[i].page_content = original_data.get("title") #+ " | " + original_data.get("summary")
+                    #docs[i].page_content = original_data.get("title") + " | " + str(original_data.get("description"))
                 else:
                     docs[i].page_content = original_data.get("title") + " | " + docs[i].page_content
-    
-    #print(docs)
-    
+
     embeddings = HuggingFaceEmbeddings(model_name= "sentence-transformers/" + "all-mpnet-base-v2")
     
     # 3. Load documents into Chroma and embed them automatically
@@ -1132,7 +1134,8 @@ def my_search_function(q_id, info, method, request):
         keyword_docs, _ = get_courses_from_keywords(info['text'], request, num_retrieval=num_retrieval)
         positive_semantic_docs, _ = get_courses_with_threshold(info['text'], request.app.state.vectordb, num_retrieval=num_retrieval)
         positive_keyword_docs, _ = get_courses_with_threshold_from_keywords(info['text'], request, num_retrieval=num_retrieval)
-        
+
+        # ==========#using this for testing semantic search only=====        
         above_threshold_ids = set([doc.metadata["id"] for doc in positive_semantic_docs] + [doc.metadata["id"] for doc in positive_keyword_docs])
         parent_course = set()
         for c in above_threshold_ids:
@@ -1175,12 +1178,12 @@ def my_search_function(q_id, info, method, request):
 @app.post("/evaluate", response_model=List)
 def evaluate_fixed_pool(method: str, request: Request):
     if method.endswith("unit2course"):
-        mapping = load_eval_mapping_unit2course('./gemini_generate_dataset_updateByHuman.jsonl', request)
+        mapping = load_eval_mapping_unit2course('./final_evaluation_dataset_flat_relevant_only_filtered_nonempty.jsonl', request)
         if test_mode:
             mapping = load_eval_mapping_unit2course('./test.jsonl', request)
 
     else:
-        mapping = load_eval_mapping('./gemini_generate_dataset_updateByHuman.jsonl')
+        mapping = load_eval_mapping('./final_evaluation_dataset_flat_relevant_only_filtered_nonempty.jsonl')
         if test_mode:
             mapping = load_eval_mapping('./test.jsonl')
     results = []
