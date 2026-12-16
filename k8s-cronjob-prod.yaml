@@ -67,6 +67,14 @@ spec:
                   key: db-name
             - name: TABLE
               value: "course_units"
+            # Laravel-owned summaries table (read-only here), exported with each
+            # unit's title and description to /data/current/summaries.jsonl.
+            # Not used by search yet; kept for debugging and future retrieval work.
+            # The table must exist in this database, otherwise the whole sync aborts.
+            - name: SUMMARIES_TABLE
+              value: "course_unit_summaries"
+            - name: EXPORT_SUMMARIES
+              value: "true"
             - name: DATA_DIR
               value: "/data"
             - name: CHROMADB_DIR
