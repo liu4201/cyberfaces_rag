@@ -2,7 +2,7 @@ services:
 
   api:
     build: .
-    container_name: cyberface-rag
+    container_name: cyberface-rag-deploy
     ports:
       - "8000:8000"
     #volumes:

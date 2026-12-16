@@ -1,5 +1,7 @@
 # Smart Search Engine for CyberFaCES platform
 
+The main Branch is for Product Deployment on Anvil and can be accessed via `https://www.cyberfaces.org/smartsearch?search=`
+
 Smart Search for Cyberfaces is an advanced search system designed to evaluate a diverse range of information retrieval architectures—from traditional indexing to state-of-the-art AI strategies—and deploy the most optimal, high-performance solution for Cyberfaces.
 
 It employs a two-stage retrieval architecture. The initial fast-retrieval stage combines semantic and keyword search, while the secondary stage refines these results using multiple re-ranker models, including conditional RRF, cross-encoders and LLMs, to score and rank candidate courses.

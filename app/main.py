@@ -46,7 +46,13 @@ _ = load_dotenv(find_dotenv()) # read local .env file
 api_key  = os.environ['ANVILGPT_API']
 
 
-RELOAD_SIGNAL = os.environ.get('DATA_FILE_PATH', './data.jsonl').replace('data.jsonl', '.reload') or os.environ.get('DATA_FILE2_PATH', './course_unit_map.jsonl')
+# The CronJob writes the reload signal next to the synced data files
+# (e.g. /data/current/.reload). Derive it from DATA_FILE_PATH's directory so
+# it always matches sync-data.sh regardless of the data file name.
+RELOAD_SIGNAL = os.path.join(
+    os.path.dirname(os.environ.get('DATA_FILE_PATH', './data.jsonl')),
+    '.reload',
+)
 
 def reload_data_if_needed(app):
     """Check for .reload signal and hot-reload data."""
@@ -69,11 +75,11 @@ def reload_data_if_needed(app):
         docs_map = {str(doc.metadata["id"]): doc for doc in docs}
 
         # Atomic swap of app.state
-        app.state.docs_map = docs_map
         app.state.vectordb = vectordb
         app.state.docs = docs
         app.state.bm25_obj = bm25_obj
         app.state.stemmer = stemmer
+        app.state.docs_map = docs_map
         app.state.unit_course_map = unit_course_map
 
         os.remove(RELOAD_SIGNAL)
@@ -297,8 +303,8 @@ def get_courses(question, vectordb, num_retrieval=num_retrieval):
     docs = [result[0] for result in results]
     scores = [result[1] for result in results]
 
-    print(scores)
-    print(f"semantic matches: {scores}")
+    #print(scores)
+    #print(f"semantic matches: {scores}")
 
     return docs, scores
     
@@ -513,7 +519,7 @@ def get_courses_from_keywords(query, request, num_retrieval=num_retrieval):
     top_docs = [request.app.state.docs[i] for i in top_n_indices]  # from chorma vectorbase instead of bm25_docs
     #top_n = bm25.get_top_n(bm25_query, corpus, n=num_retrieval)
 
-    print(f"keyword matches: {top_scores}")
+    #print(f"keyword matches: {top_scores}")
 
     return top_docs, top_scores
 
@@ -1129,16 +1135,7 @@ def my_search_function(q_id, info, method, request):
         positive_semantic_docs, _ = get_courses_with_threshold(info['text'], request.app.state.vectordb, num_retrieval=num_retrieval)
         positive_keyword_docs, _ = get_courses_with_threshold_from_keywords(info['text'], request, num_retrieval=num_retrieval)
 
-        # ==========#using this for testing semantic search only============
-        #keyword_docs=[]     
-        #positive_keyword_docs=[]
-        #===================================================================
-
-        # ==========#using this for testing keyword search only=============
-        #semantic_docs=[]
-        #positive_semantic_docs=[]
-        #===================================================================
-        
+        # ==========#using this for testing semantic search only=====        
         above_threshold_ids = set([doc.metadata["id"] for doc in positive_semantic_docs] + [doc.metadata["id"] for doc in positive_keyword_docs])
         parent_course = set()
         for c in above_threshold_ids:

@@ -38,15 +38,25 @@ spec:
     metadata:
       labels:
         app: cyberfaces-rag
+        # This cluster's admission webhook injects `created-by` into the
+        # ReplicaSet pod template on create. Declaring the same label here keeps
+        # the Deployment's template hash matching the created RS, otherwise the
+        # controller mistakes it for a hash collision and spawns ReplicaSets in
+        # an infinite loop (pod-template-hash storm).
+        created-by: system_serviceaccount_kube-system_deployment-controller
     spec:
       tolerations:
+      - effect: NoSchedule
+        key: gpu
+        operator: Equal
+        value: h100
       - key: hub.jupyter.org/dedicated
         operator: Equal
         value: gpu
         effect: NoSchedule
       containers:
       - name: cyberfaces-rag
-        image: registry.anvil.rcac.purdue.edu/cyberfaces/cyberfaces-rag:<GITSHA>
+        image: registry.anvil.rcac.purdue.edu/cyberfaces/cyberfaces-rag-deploy:67711f3
         imagePullPolicy: Always
         ports:
         - containerPort: 8000
@@ -65,10 +75,10 @@ spec:
               key: anvilgpt-api
         - name: DATA_FILE_PATH
           value: "/data/current/data.jsonl"
+        - name: DATA_FILE2_PATH
+          value: "/data/current/course_unit_map.jsonl"
         - name: CHROMADB_PATH
           value: "/data/chromaDB"
-        - name: SUMMARIES_FILE_PATH
-          value: "/data/current/summaries.jsonl"
         volumeMounts:
         - name: chromadb-storage
           mountPath: /app/chromaDB
@@ -81,7 +91,7 @@ spec:
           limits:
             memory: "4Gi"
             cpu: "4000m"
-            nvidia.com/mig-1g.10gb: "1"
+            nvidia.com/mig-1g.12gb: "1"
         livenessProbe:
           httpGet:
             path: /healthz
